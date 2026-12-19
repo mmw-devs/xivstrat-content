@@ -22,7 +22,7 @@
 ## 用法
 
 ```ts
-import { getBuff, getJob, getAssetByGameId, listAssets, resolveAssetUrl } from '@xivstrat/game-assets'
+import { getBuff, getJob, getAssetByGameId, listAssets, resolveAssetUrl } from '@mmw-devs/xivstrat-reference'
 
 const buff = getBuff(215520)
 if (buff) {

@@ -1,5 +1,5 @@
-import { formatAssetRef } from '@xivstrat/game-assets'
-import type { AssetKind } from '@xivstrat/game-assets'
+import { formatAssetRef } from '@mmw-devs/xivstrat-reference'
+import type { AssetKind } from '@mmw-devs/xivstrat-reference'
 import type { InlineNode, Paragraph, RefNode, TextNode } from './types.ts'
 
 /** 素材对应的基础词条标识，例如 buff + 215520 → buff:215520。 */

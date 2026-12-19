@@ -7,7 +7,7 @@
 
 它和游戏素材目录的分工是：
 
-- **游戏素材目录**（`@xivstrat/game-assets`）保存游戏对象的事实和图标，保持精简；
+- **游戏素材目录**（`@mmw-devs/xivstrat-reference`）保存游戏对象的事实和图标，保持精简；
 - **百科词条**（本包）保存解释性内容。一条词条可以关联目录里的一个素材，也可以是完全独立的概念；
 - **站点提示组件**（`xivstrat-site`）负责把攻略正文里的词条识别并渲染成悬停内容，已实现；本包提供词条数据、编译与校验。
 
@@ -58,7 +58,7 @@ type Paragraph = readonly InlineNode[]
 示例：
 
 ```ts
-import { paragraph, ref, text } from '@xivstrat/encyclopedia'
+import { paragraph, ref, text } from '@mmw-devs/xivstrat-encyclopedia'
 
 export const authoredEntries = [
   {
@@ -127,12 +127,12 @@ node packages/encyclopedia/scripts/build-preview.ts   # 可选：生成浏览页
 ## 编译与校验
 
 ```ts
-import { listAllAssets } from '@xivstrat/game-assets'
+import { listAllAssets } from '@mmw-devs/xivstrat-reference'
 import {
   authoredEntries,
   compileEntries,
   createEntryIndex,
-} from '@xivstrat/encyclopedia'
+} from '@mmw-devs/xivstrat-encyclopedia'
 
 const { entries, issues } = compileEntries({
   assets: listAllAssets(),
@@ -164,7 +164,7 @@ const entry = index.get('buff:215520')
 提示组件已实现；攻略正文不写词条引用标记，由站点增强层按标题/别名自动生成，内容作者不需要也不应该手写引用标记。渲染器的数据入口由本包提供：
 
 ```ts
-import { createEntryIndex, resolveBody, resolveParagraph } from '@xivstrat/encyclopedia'
+import { createEntryIndex, resolveBody, resolveParagraph } from '@mmw-devs/xivstrat-encyclopedia'
 
 const index = createEntryIndex(entries)
 const resolved = resolveParagraph(entry.body[0], index)

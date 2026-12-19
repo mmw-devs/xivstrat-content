@@ -2,8 +2,8 @@ import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Asset } from '@xivstrat/game-assets'
-import { listAllAssets } from '@xivstrat/game-assets'
+import type { Asset } from '@mmw-devs/xivstrat-reference'
+import { listAllAssets } from '@mmw-devs/xivstrat-reference'
 import { compileEntries } from '../src/compile.ts'
 import {
   AUTHORED_ENTRIES_ROOT,

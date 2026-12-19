@@ -1,4 +1,4 @@
-import type { Asset } from '@xivstrat/game-assets'
+import type { Asset } from '@mmw-devs/xivstrat-reference'
 import { assetEntryId } from './helpers.ts'
 import type {
   CompileInput,

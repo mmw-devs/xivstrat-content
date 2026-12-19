@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import type { Asset } from '@xivstrat/game-assets'
+import type { Asset } from '@mmw-devs/xivstrat-reference'
 import type { EntryDraft } from '../src/index.ts'
 import {
   compileEntries,

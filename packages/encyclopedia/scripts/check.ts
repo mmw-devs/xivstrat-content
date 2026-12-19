@@ -1,5 +1,5 @@
 import process from 'node:process'
-import { listAllAssets } from '@xivstrat/game-assets'
+import { listAllAssets } from '@mmw-devs/xivstrat-reference'
 import { authoredEntries, compileEntries } from '../src/index.ts'
 import type { EntryIssue } from '../src/types.ts'
 

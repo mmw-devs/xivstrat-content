@@ -1,5 +1,5 @@
 {
-  "name": "@xivstrat/encyclopedia",
+  "name": "@mmw-devs/xivstrat-encyclopedia",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     }
   },
   "dependencies": {
-    "@xivstrat/game-assets": "0.1.0"
+    "@mmw-devs/xivstrat-reference": "0.1.0"
   },
   "scripts": {
     "check": "node --import tsx scripts/check.ts",
