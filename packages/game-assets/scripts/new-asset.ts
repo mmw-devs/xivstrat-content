@@ -7,7 +7,7 @@ import { ASSET_KINDS, isAssetKind } from '../src/kinds.ts'
 import { ASSET_KEY_PATTERN, ASSET_SOURCE_TYPES } from '../src/types.ts'
 import type { AssetRecord, AssetSourceType } from '../src/types.ts'
 
-const DATA_ROOT = fileURLToPath(new URL('../src/data/', import.meta.url))
+const DATA_ROOT = fileURLToPath(new URL('../../../data/game-assets/', import.meta.url))
 
 function fail(message: string): never {
   console.error(`assets:new: ${message}`)

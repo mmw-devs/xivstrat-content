@@ -570,7 +570,7 @@ function renderEditor() {
   const bodyField = `<div class="form-section" style="padding:14px 16px">
       <div class="section-heading"><h3>正文</h3></div>
       <div id="body-container"></div>
-      <p class="muted tip">正文由段落组成，每段可以混排普通文字和词条引用。保存只写入 authored-entries.json；生成物与站点页面需要重新构建才会更新。</p>
+      <p class="muted tip">正文由段落组成，每段可以混排普通文字和词条引用。保存只写入 data/encyclopedia 下的单个词条文件；生成物与站点页面需要重新构建才会更新。</p>
     </div>`
 
   content.innerHTML = `<div class="editor-header">
@@ -1158,7 +1158,7 @@ async function saveCurrent() {
     state.previewEntries = state.entries
     state.validationPending = false
     renderAll()
-    toast('已保存到 authored-entries.json')
+    toast('已保存到 data/encyclopedia')
   } catch (error) {
     if (error.status === 422 && Array.isArray(error.payload?.issues)) {
       state.validationIssues = error.payload.issues

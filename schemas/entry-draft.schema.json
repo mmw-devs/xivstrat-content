@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://xivstrat.invalid/schemas/entry-draft.schema.json",
+  "title": "百科人工词条草稿",
+  "description": "data/encyclopedia/entries/ 与 data/encyclopedia/overrides/ 中单个文件的结构校验；id 与路径一致、引用目标存在、标题必填等规则由 packages/encyclopedia/src/entries.ts 与 compile.ts 检查。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string" },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "key"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["role", "job", "buff", "action", "entity"] },
+        "key": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+      }
+    },
+    "body": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "text"],
+              "properties": {
+                "type": { "const": "text" },
+                "text": { "type": "string" }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "target"],
+              "properties": {
+                "type": { "const": "ref" },
+                "target": { "type": "string", "minLength": 1 },
+                "label": { "type": "string" }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

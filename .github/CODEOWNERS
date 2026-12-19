@@ -1,4 +1,7 @@
 # 资料仓库路径归属；有专门领域评审人后按路径替换
 * @mmw-devs/review-team
+/data/game-assets/ @mmw-devs/review-team
+/rules/ @mmw-devs/review-team
 /packages/game-assets/ @mmw-devs/review-team
+/data/encyclopedia/ @mmw-devs/review-team
 /packages/encyclopedia/ @mmw-devs/review-team

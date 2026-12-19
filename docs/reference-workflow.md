@@ -1,6 +1,6 @@
 # 资料提交与整理规范
 
-这份规范管理 XivStrat 资料仓库（`xivstrat-reference`）里的两类源资料：**游戏素材目录**（`packages/game-assets`，记录游戏对象和站点图片素材的名称、图标、说明与来源）和**百科词条**（`packages/encyclopedia`，保存人工撰写的词条，并把素材目录编译成百科基础词条）。
+这份规范管理 XivStrat 资料仓库（`xivstrat-reference`）里的两类源资料：**游戏素材目录**（数据在 `data/game-assets/`，工具在 `packages/game-assets/`，记录游戏对象和站点图片素材的名称、图标、说明与来源）和**百科词条**（人工词条在 `data/encyclopedia/`，工具在 `packages/encyclopedia/`，把素材目录编译成百科基础词条并保存人工撰写的补充与独立概念）。
 
 一次改动从贡献者开分支开始，经提交请求（Pull Request）和自动化校验（`verify`），由评审人确认后合入 `main`。发布时，本仓库把百科源编译成 `encyclopedia.json` 并打出版本标签；**攻略站**（`xivstrat-site`）按固定版本消费发布产物，只保留页面、站点目录和攻略正文。下面说的「素材」「词条」「发布产物」都指这几样东西。
 
@@ -8,11 +8,13 @@
 
 | 想改的东西 | 位置 | 说明 |
 | --- | --- | --- |
-| 一条素材记录 | `packages/game-assets/src/data/<类别>/<内容键>.json` | 每条素材一个 JSON 文件；类别为 `role`、`job`、`buff`、`action`、`entity` |
+| 一条素材记录 | `data/game-assets/<类别>/<内容键>.json` | 每条素材一个 JSON 文件；类别为 `role`、`job`、`buff`、`action`、`entity` |
 | 素材查询、自检与图标规则 | `packages/game-assets/src/`、`packages/game-assets/scripts/` | 新增素材用 `npm run assets:new -- ...` 生成骨架，再补内容 |
-| 旧图标路径、外链的只减不增名单 | `packages/game-assets/src/data/legacy-icon-allowlist.json` | 只能删除或随记录一起迁移，不能为新条目添加 |
-| 人工撰写的百科词条 | `packages/encyclopedia/src/data/authored-entries.json` | 用本地编辑器修改，不要手工重排 JSON |
+| 旧图标路径、外链的只减不增名单 | `rules/legacy-icon-allowlist.json` | 只能删除或随记录一起迁移，不能为新条目添加 |
+| 人工补充素材词条 | `data/encyclopedia/overrides/<素材类别>/<内容键>.json` | 补充素材生成的基础词条；用本地编辑器修改 |
+| 独立概念词条 | `data/encyclopedia/entries/<命名空间>/<标识>.json` | 例如 `data/encyclopedia/entries/concept/bait.json`；用本地编辑器修改 |
 | 词条编译、校验、渲染规则 | `packages/encyclopedia/src/`、`packages/encyclopedia/scripts/` | 改规则时同时补测试 |
+| 字段结构定义 | `schemas/` | 素材记录与人工词条的 JSON 结构；语义规则由各包的校验器补充 |
 | 提交流程与发布脚本 | `.github/`、`scripts/`、`docs/` | 单独提交请求，不要和内容改动混在一起 |
 
 生成物（`packages/encyclopedia/dist/encyclopedia.json`、`catalog.html`、`encyclopedia.html`）不入库，也不要手工改。攻略站里的页面、站点目录和攻略正文不在本仓库维护。
@@ -50,20 +52,21 @@
      --description=攻击所造成的伤害降低 --source-type=game-data --source-ref=<可复核位置>
    ```
 
-   工具会在 `packages/game-assets/src/data/<kind>/<key>.json` 创建骨架，默认图标为 `<kind>/<key>.webp`。随后按实际资料补全字段；来源来自补丁说明时用 `--source-type=patch-note --patch=<版本>`。
+   工具会在 `data/game-assets/<kind>/<key>.json` 创建骨架，默认图标为 `<kind>/<key>.webp`。随后按实际资料补全字段；来源来自补丁说明时用 `--source-type=patch-note --patch=<版本>`。
 3. 修改已有条目时只改相关字段，保持 JSON 缩进与字段顺序，不要顺带重排其他文件。
 4. 游戏版本更新导致旧素材被替换时，把旧条目的 `status` 改为 `retired`，填写 `replacedBy` 或 `notes`；不要直接删除，历史查询仍要能返回它。
 5. 内容依据（游戏内截图、补丁页、数据表、社区资料）写进提交请求的「来源与依据」。找不到依据的临时内容先标 `status: retired` 或不要合入，评审人决定。
 6. 一次改动控制在评审人能一次看完的规模；大批量机械改动在描述里给出生成或核对方式。
 
-`npm run assets:check` 会检查结构、键格式与重复、`gameId` 类型、`source`、占位声明、退役说明与图标规范；错误必须清零，提醒需要人工判断。提醒不再作为长期修复入口。测试不写死条数，只断言结构与相对关系；新增行为时补能失败的用例。
+`npm run assets:check` 会检查结构、键格式与重复、`gameId` 类型、`source`、占位声明、退役说明与图标规范；`npm run check:schemas` 还会把所有数据文件与 `schemas/` 中的结构定义比对。错误必须清零，提醒需要人工判断。提醒不再作为长期修复入口。测试不写死条数，只断言结构与相对关系；新增行为时补能失败的用例。
 
 ## 4. 百科词条（人工词条）
 
-1. 先跑 `npm run encyclopedia:editor`，在本地编辑器里新增或修改，编辑器会写回 `packages/encyclopedia/src/data/authored-entries.json`；关闭前确认校验提示。
+1. 先跑 `npm run encyclopedia:editor`，在本地编辑器里新增或修改；编辑器会按词条类型写回 `data/encyclopedia/entries/` 或 `data/encyclopedia/overrides/` 下的单个文件。关闭前确认校验提示。每个文件的 `id` 必须与路径一致（例如 `data/encyclopedia/entries/concept/bait.json` 的 `id` 必须是 `concept:bait`），文件名不写冒号。
 2. 自动生成的词条来自 `active` 且名称非空的素材：词条 ID 为 `素材类别:素材内容键`（例如 `job:pld`），不要在人工词条里重复抄一份；人工词条只做补充：别名、正文、词条引用、补充素材关联。
 3. 词条里显式关联素材时，使用 `{ kind, key }`；词条 ID 或素材关联指向的素材必须存在。词条之间用引用建立联系，不要复制大段正文；需要新素材作为依据时，按提交边界先提交素材改动。
 4. 每条新词条或大段改写，在提交请求里说明依据和覆盖范围；不要把未经核实的机制结论写成正文。
+5. 目录约定：`entries/` 放独立概念词条（一级目录是词条 id 的命名空间）；`overrides/` 只放已有素材的补充词条（一级目录必须是 `role`、`job`、`buff`、`action`、`entity` 之一）。词条 id 形如 `<命名空间>:<标识>`，命名空间用小写字母、数字和连字符，标识与素材内容键同规则；一个 id 只能对应一个文件。
 
 ## 5. 提交边界
 
@@ -93,6 +96,7 @@
 ```bash
 npm ci
 npm run check
+npm run check:schemas
 npm run build:encyclopedia
 npm run check:generated
 npm run preview:assets

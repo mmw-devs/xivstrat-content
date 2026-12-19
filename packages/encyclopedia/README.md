@@ -48,7 +48,7 @@ type Paragraph = readonly InlineNode[]
 
 ## 手工词条与补充
 
-手工词条维护在 `src/data/authored-entries.json`，类型是 `EntryDraft` 数组；`src/data/entries.ts` 只负责读取和导出 `authoredEntries`。推荐使用下面的图形化编辑器，也可以直接编辑 JSON：
+手工词条维护在仓库根目录 `data/encyclopedia/`，每个 JSON 文件是一个 `EntryDraft` 对象：`entries/<命名空间>/<标识>.json` 放独立概念词条，`overrides/<素材类别>/<内容键>.json` 放素材词条的补充。文件路径必须与词条的 `id` 一致（如 `entries/concept/bait.json` 对应 `concept:bait`），加载与校验在 `src/entries.ts`。推荐使用下面的图形化编辑器，也可以直接编辑单个 JSON：
 
 - `id` 与某条基础词条相同（例如 `buff:215520`）时，就是给那条词条补充内容：提供了 `title`、`aliases`、`body` 就覆盖对应字段；省略 `body` 时继续使用素材说明生成的正文；来源改为 `authored`。
 - `id` 不与素材词条对应时，就是一条独立词条，必须提供非空 `title`。
@@ -84,7 +84,7 @@ export const authoredEntries = [
 
 ### 当前收录的真实词条
 
-`src/data/authored-entries.json` 目前有 22 条人工词条：
+`data/encyclopedia/` 目前有 22 个手工词条文件：`entries/concept/` 下 19 个独立概念词条，`overrides/buff/` 下 3 个素材补充：
 
 - 3 条状态补充说明：`buff:215020`（受伤加重）、`buff:215053`（物理受伤加重）、`buff:215057`（魔法受伤加重）；
 - 19 条通用概念：受到的伤害、物理伤害、魔法伤害、减伤、无敌、一仇、死刑、点名、引导、分摊、踩塔（别名“塔”）、读条、狂暴、直线范围攻击、环形范围攻击（别名“月环”）、圆形范围攻击（别名“钢铁”）、分散、连线（别名“拉线”）、击飞（别名“击退”）。
@@ -111,7 +111,7 @@ npm run encyclopedia:editor
 - 素材目录生成的词条只读展示，可点击“添加手工内容”只补充别名、标题或正文；
 - 结构化的正文编辑：段落增删/排序、文字节点、词条引用节点（带目标搜索与可选显示文字）；
 - 编辑时实时调用 `compileEntries` 校验，并预览类似站点悬停提示卡的内容；
-- 保存时写回 `src/data/authored-entries.json`（原子写入）。若校验有错误会拒绝保存；删除被其他词条引用的词条也会被拒绝；
+- 保存时写回 `data/encyclopedia/` 下对应的单个 JSON 文件（原子写入）：素材补充写进 `overrides/<类别>/<键>.json`，独立概念写进 `entries/<命名空间>/<标识>.json`。若校验有错误会拒绝保存；删除被其他词条引用的词条也会被拒绝；
 - 新增独立概念词条（建议 ID 用 `concept:` 前缀）。
 
 编辑器只负责修改源数据；保存后仍要重新生成并校验数据：
@@ -122,7 +122,7 @@ node packages/encyclopedia/scripts/build-data.ts
 node packages/encyclopedia/scripts/build-preview.ts   # 可选：生成浏览页
 ```
 
-生成物 `dist/encyclopedia.json` 与 `encyclopedia.html` 不入库、不手改；新站构建/同步流程会用 `--check` 校验源数据与生成物一致。
+生成物 `dist/encyclopedia.json` 与 `encyclopedia.html` 不入库、不手改；发布产物以 `data/encyclopedia/` 与 `data/game-assets/` 为源重新生成。
 
 ## 编译与校验
 

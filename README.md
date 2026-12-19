@@ -1,13 +1,17 @@
 # xivstrat-reference
 
-这是 XivStrat 的资料仓库，保存攻略站引用的两类源资料。`packages/game-assets` 是游戏素材目录，按 `src/data/<类别>/<内容键>.json` 每条一个文件记录素材的名称、图标、说明、来源与状态，并提供按内容键、按游戏标识查询的函数；`packages/encyclopedia` 是百科词条包，保存人工词条、从素材目录生成基础词条的编译逻辑和本地编辑器。两个包都由本仓库维护、在本地或 CI 中检验；发布时从百科源编译出 `encyclopedia.json`，作为版本发布产物交给攻略站仓库（`xivstrat-site`）按固定版本消费。攻略站只负责页面渲染与攻略正文，不再保存这里的源码。
+这是 XivStrat 的资料仓库，保存攻略站引用的两类源资料。游戏素材目录的数据在 `data/game-assets/<类别>/<内容键>.json`（每条一个文件，记录素材的名称、图标、说明、来源与状态），查询与校验工具在 `packages/game-assets`，支持按内容键和按游戏标识查询；百科词条的人工内容在 `data/encyclopedia/`（`entries/` 放独立概念词条，`overrides/` 放素材词条的补充），编译逻辑和本地编辑器在 `packages/encyclopedia`。两个包都由本仓库维护、在本地或 CI 中检验；发布时从百科源编译出 `encyclopedia.json`，作为版本发布产物交给攻略站仓库（`xivstrat-site`）按固定版本消费。攻略站只负责页面渲染与攻略正文，不再保存这里的源码。
 
 ## 仓库结构
 
 | 路径 | 内容 |
 | --- | --- |
-| `packages/game-assets/` | 游戏素材目录：每条目 JSON、查询函数、自检、图标允许名单与目录预览 |
-| `packages/encyclopedia/` | 百科词条：人工词条 JSON、编译、校验、浏览页与编辑器 |
+| `data/game-assets/` | 游戏素材目录的源数据：每条目一个 JSON 文件 |
+| `data/encyclopedia/` | 百科人工词条的源数据：独立词条与素材词条补充，每条一个 JSON 文件 |
+| `rules/` | 只减不增的旧图标路径与外链允许名单 |
+| `schemas/` | 素材记录与百科词条文件的 JSON 结构定义 |
+| `packages/game-assets/` | 游戏素材目录的查询函数、自检、目录预览与新增骨架脚本 |
+| `packages/encyclopedia/` | 百科词条编译、校验、浏览页与编辑器 |
 | `scripts/make-release-manifest.ts` | 发布前计算百科数据产物清单（标签、条目数、SHA-256） |
 | `docs/reference-workflow.md` | 资料提交、整理、评审与发布规范 |
 | `.github/workflows/ci.yml` | 每个提交请求与主干推送的校验 |
@@ -19,7 +23,8 @@
 
 ```bash
 npm ci
-npm run check                  # 类型检查 + 素材目录与百科包全部测试
+npm run check                  # 结构校验 + 类型检查 + 素材目录与百科包全部测试
+npm run check:schemas          # 只校验源数据文件的 JSON 结构
 npm run assets:check           # 只跑素材目录自检
 npm run assets:new -- --kind=buff --key=215520 --source-ref=<依据>  # 新建素材 JSON 骨架
 npm run build:encyclopedia     # 生成 packages/encyclopedia/dist/encyclopedia.json

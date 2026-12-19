@@ -1,10 +1,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ASSET_KINDS } from '../kinds.ts'
-import type { AssetKind, AssetRecord } from '../types.ts'
+import { ASSET_KINDS } from './kinds.ts'
+import type { AssetKind, AssetRecord } from './types.ts'
 
-const dataRoot = fileURLToPath(new URL('./', import.meta.url))
+const dataRoot = fileURLToPath(new URL('../../../data/game-assets/', import.meta.url))
 
 function readKind(kind: AssetKind): readonly AssetRecord[] {
   const dir = path.join(dataRoot, kind)

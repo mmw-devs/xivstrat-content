@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://xivstrat.invalid/schemas/asset-record.schema.json",
+  "title": "游戏素材记录",
+  "description": "data/game-assets/<类别>/<内容键>.json 中单个文件的结构校验；跨文件唯一性、名称是否必填等语义规则由 packages/game-assets/src/audit.ts 检查。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["key", "name", "icons", "status", "iconStatus", "source"],
+  "properties": {
+    "key": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "gameId": { "type": "string" },
+    "name": { "type": "string" },
+    "icons": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "description": { "type": "string" },
+    "nameVariant": { "type": "string" },
+    "notes": { "type": "string" },
+    "status": { "type": "string", "enum": ["active", "retired"] },
+    "iconStatus": { "type": "string", "enum": ["ok", "placeholder"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ref"],
+      "properties": {
+        "type": { "type": "string", "enum": ["game-data", "patch-note", "manual", "legacy"] },
+        "ref": { "type": "string", "minLength": 1 },
+        "patch": { "type": "string" }
+      }
+    },
+    "replacedBy": { "type": "string", "pattern": "^(role|job|buff|action|entity):[a-z0-9]+(?:-[a-z0-9]+)*$" }
+  }
+}

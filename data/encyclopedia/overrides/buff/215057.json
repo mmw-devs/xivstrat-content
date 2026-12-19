@@ -1,0 +1,21 @@
+{
+  "id": "buff:215057",
+  "body": [
+    [
+      {
+        "type": "text",
+        "text": "受到的魔法伤害增加。与泛用的受伤加重不同，它只影响魔法属性攻击造成的伤害。"
+      }
+    ],
+    [
+      {
+        "type": "text",
+        "text": "相关概念："
+      },
+      {
+        "type": "ref",
+        "target": "concept:magic-damage"
+      }
+    ]
+  ]
+}

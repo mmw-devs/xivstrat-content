@@ -1,13 +1,13 @@
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { rawRecordsByKind } from './data/index.ts'
+import { rawRecordsByKind } from './records.ts'
 import { ASSET_KINDS, ASSET_KIND_LABELS, isAssetKind } from './kinds.ts'
 import { ASSET_KEY_PATTERN, ASSET_SOURCE_TYPES, ASSET_STATUSES, ICON_STATUSES } from './types.ts'
 import type { AssetKind, AssetRecord } from './types.ts'
 
 export { ASSET_KINDS, ASSET_KIND_LABELS } from './kinds.ts'
 /** 目录里的全部原始记录，按素材类别分组。 */
-export { rawRecordsByKind } from './data/index.ts'
+export { rawRecordsByKind } from './records.ts'
 
 export type IssueSeverity = 'error' | 'warning'
 
@@ -66,7 +66,7 @@ const ALLOWED_EMPTY_NAMES: Record<AssetKind, ReadonlySet<string>> = {
   entity: new Set(),
 }
 
-const ALLOWLIST_FILE = fileURLToPath(new URL('./data/legacy-icon-allowlist.json', import.meta.url))
+const ALLOWLIST_FILE = fileURLToPath(new URL('../../../rules/legacy-icon-allowlist.json', import.meta.url))
 
 /** 旧图标路径/完整 URL 的只减不增允许名单；新条目只能使用 `<类别>/<key>.webp`。 */
 export function readLegacyIconAllowlist(): ReadonlySet<string> {
