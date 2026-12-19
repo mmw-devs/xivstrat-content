@@ -1,9 +1,9 @@
 {
-  "name": "xivstrat-content",
+  "name": "xivstrat-reference",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "XivStrat 内容仓库：游戏素材目录与百科词条",
+  "description": "XivStrat 资料仓库：游戏素材目录与百科词条",
   "engines": {
     "node": ">=24"
   },

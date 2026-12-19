@@ -1,10 +1,10 @@
-# 内容提交与整理规范
+# 资料提交与整理规范
 
-这份规范管理 XivStrat 内容仓库（`xivstrat-content`）里的两类源内容：**游戏素材目录**（`packages/game-assets`，记录游戏对象和站点图片素材的名称、图标、说明与来源）和**百科词条**（`packages/encyclopedia`，保存人工撰写的词条，并把素材目录编译成百科基础词条）。
+这份规范管理 XivStrat 资料仓库（`xivstrat-reference`）里的两类源资料：**游戏素材目录**（`packages/game-assets`，记录游戏对象和站点图片素材的名称、图标、说明与来源）和**百科词条**（`packages/encyclopedia`，保存人工撰写的词条，并把素材目录编译成百科基础词条）。
 
 一次改动从贡献者开分支开始，经提交请求（Pull Request）和自动化校验（`verify`），由评审人确认后合入 `main`。发布时，本仓库把百科源编译成 `encyclopedia.json` 并打出版本标签；**攻略站**（`xivstrat-site`）按固定版本消费发布产物，只保留页面、站点目录和攻略正文。下面说的「素材」「词条」「发布产物」都指这几样东西。
 
-## 1. 内容放在哪里
+## 1. 资料放在哪里
 
 | 想改的东西 | 位置 | 说明 |
 | --- | --- | --- |
@@ -84,7 +84,7 @@
 
 1. 合入 `main` 后，由维护者在通过的提交上打 `v*` 标签（例如 `v0.2.0`）。
 2. `release.yml` 重新跑校验，生成 `packages/encyclopedia/dist/encyclopedia.json` 与 `release-manifest.json`（标签、词条数、文件 SHA-256），创建 GitHub 发布，并把这两份文件作为发布资产。
-3. 发布完成且配置了 `SITE_DISPATCH_TOKEN` 时，工作流向攻略站发送 `content-release` 事件；令牌未配置时会在日志里提醒。`SITE_DISPATCH_TOKEN` 是本仓库的 Actions 密钥，内容是对 `xivstrat-site` 有 `Contents: Read and write` 权限的细粒度 PAT。
+3. 发布完成且配置了 `SITE_DISPATCH_TOKEN` 时，工作流向攻略站发送 `reference-release` 事件；令牌未配置时会在日志里提醒。`SITE_DISPATCH_TOKEN` 是本仓库的 Actions 密钥，内容是对 `xivstrat-site` 有 `Contents: Read and write` 权限的细粒度 PAT。
 4. 攻略站的工作流按标签下载 `encyclopedia.json` 与清单，核对 SHA-256 后更新自己的版本锁定文件和数据快照，跑完攻略站校验再提交请求合入。创建该 PR 还需要攻略站仓库配置 `SITE_SYNC_TOKEN`（对 `xivstrat-site` 有 `Contents: Read and write`、`Pull requests: Read and write` 的细粒度 PAT），否则可到攻略站用 `npm run sync:encyclopedia -- --tag <标签>` 在本地生成同样的改动并手动开 PR。攻略站不回写本仓库，也不再用「源码与生成物对比」检查百科数据。
 5. 修正已发布内容时不要移动或重写旧标签，重新提交改动并发布新标签；攻略站只升级到明确的固定版本。
 
