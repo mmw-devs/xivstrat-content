@@ -1,0 +1,59 @@
+name: Release content
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify
+        run: npm run check
+
+      - name: Build release artifacts
+        run: npm run build:encyclopedia && npm run check:generated && npm run release:manifest
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            packages/encyclopedia/dist/encyclopedia.json \
+            release-manifest.json \
+            --title "$GITHUB_REF_NAME" \
+            --notes "百科数据产物：encyclopedia.json（清单见 release-manifest.json）。"
+
+      - name: Notify site repository
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::SITE_DISPATCH_TOKEN 未配置，跳过对 xivstrat-site 的事件通知；可稍后手动触发同步。"
+            exit 0
+          fi
+          gh api repos/mmw-devs/xivstrat-site/dispatches \
+            -f event_type=content-release \
+            -F "client_payload[version]=$VERSION"

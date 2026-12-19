@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>百科词条编辑器</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">百</div>
+        <div>
+          <h1>百科词条编辑器</h1>
+          <p id="source-path" class="muted">正在读取词条数据…</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="save-status" class="save-status" role="status"></span>
+        <button id="discard-btn" class="btn ghost" type="button" title="放弃当前未保存的修改">还原</button>
+        <button id="save-btn" class="btn primary" type="button" title="保存到 authored-entries.json (⌘/Ctrl+S)">保存</button>
+        <button id="new-entry-btn" class="btn" type="button">＋ 新建词条</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="词条列表">
+        <div class="search-box">
+          <input id="search-input" type="search" placeholder="搜索标题、ID 或别名" autocomplete="off" aria-label="搜索词条" />
+          <button id="clear-search" type="button" class="icon-btn" aria-label="清空搜索" hidden>×</button>
+        </div>
+        <div class="filters" role="tablist" aria-label="词条筛选">
+          <button type="button" class="filter is-active" data-filter="all">全部 <span data-count="all"></span></button>
+          <button type="button" class="filter" data-filter="authored">手工 <span data-count="authored"></span></button>
+          <button type="button" class="filter" data-filter="catalog">素材 <span data-count="catalog"></span></button>
+          <button type="button" class="filter" data-filter="issues">问题 <span data-count="issues"></span></button>
+        </div>
+        <div id="entry-count" class="list-summary muted"></div>
+        <ul id="entry-list" class="entry-list"></ul>
+      </aside>
+
+      <section class="editor-pane" aria-label="词条编辑区">
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">✎</div>
+          <h2>选择一个词条开始编辑</h2>
+          <p class="muted">从左侧选择词条，或新建一个概念词条。</p>
+          <button id="empty-new-btn" class="btn primary" type="button">＋ 新建词条</button>
+        </div>
+        <div id="editor-content" hidden></div>
+      </section>
+
+      <aside class="preview-pane" aria-label="预览与校验">
+        <div class="pane-heading">
+          <h2>悬停提示预览</h2>
+          <span id="preview-meta" class="badge muted"></span>
+        </div>
+        <div id="preview-container" class="preview-container"></div>
+        <div class="issues-panel">
+          <div class="pane-heading">
+            <h3>校验结果</h3>
+            <span id="validation-state" class="badge muted">等待中</span>
+          </div>
+          <ul id="issue-list" class="issue-list"></ul>
+          <p class="muted tip">预览用于确认内容结构；正式样式以站点构建后的页面为准。</p>
+        </div>
+      </aside>
+    </main>
+
+    <div id="modal-root"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

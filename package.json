@@ -1,0 +1,31 @@
+{
+  "name": "xivstrat-content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "XivStrat 内容仓库：游戏素材目录与百科词条",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p packages/game-assets/tsconfig.json --noEmit && tsc -p packages/encyclopedia/tsconfig.json --noEmit",
+    "test:game-assets": "node --import tsx packages/game-assets/scripts/check.ts && node --import tsx --test packages/game-assets/test/*.test.ts",
+    "test:encyclopedia": "node --import tsx packages/encyclopedia/scripts/check.ts && node --import tsx --test packages/encyclopedia/test/*.test.ts",
+    "check": "npm run typecheck && npm run test:game-assets && npm run test:encyclopedia",
+    "check:icons": "node --import tsx packages/game-assets/scripts/check.ts --online",
+    "build:encyclopedia": "node --import tsx packages/encyclopedia/scripts/build-data.ts",
+    "check:generated": "node --import tsx packages/encyclopedia/scripts/build-data.ts --check",
+    "release:manifest": "node --import tsx scripts/make-release-manifest.ts",
+    "preview:assets": "node --import tsx packages/game-assets/scripts/build-preview.ts",
+    "preview:encyclopedia": "node --import tsx packages/encyclopedia/scripts/build-preview.ts",
+    "encyclopedia:editor": "node --import tsx packages/encyclopedia/editor/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

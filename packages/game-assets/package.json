@@ -1,0 +1,19 @@
+{
+  "name": "@xivstrat/game-assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "check": "node --import tsx scripts/check.ts",
+    "check:icons": "node --import tsx scripts/check.ts --online",
+    "preview": "node --import tsx scripts/build-preview.ts",
+    "preview:check": "node --import tsx scripts/build-preview.ts --check",
+    "test": "node --import tsx scripts/check.ts && node --import tsx --test test/*.test.ts"
+  }
+}

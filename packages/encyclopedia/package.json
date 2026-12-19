@@ -1,0 +1,23 @@
+{
+  "name": "@xivstrat/encyclopedia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@xivstrat/game-assets": "0.1.0"
+  },
+  "scripts": {
+    "check": "node --import tsx scripts/check.ts",
+    "build:data": "node --import tsx scripts/build-data.ts",
+    "preview": "node --import tsx scripts/build-preview.ts",
+    "check:generated": "node --import tsx scripts/build-data.ts --check",
+    "test": "node --import tsx scripts/check.ts && node --import tsx --test test/*.test.ts",
+    "editor": "node --import tsx editor/server.ts"
+  }
+}

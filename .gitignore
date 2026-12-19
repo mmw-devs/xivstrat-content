@@ -1,0 +1,7 @@
+node_modules/
+dist/
+packages/encyclopedia/dist/
+packages/encyclopedia/encyclopedia.html
+packages/game-assets/catalog.html
+*.tmp-*
+.DS_Store

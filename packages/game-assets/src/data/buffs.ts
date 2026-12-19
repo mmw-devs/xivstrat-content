@@ -1,0 +1,390 @@
+import type { AssetRecord } from '../types.ts'
+
+/**
+ * 状态图标（旧项目称 Buff）。
+ * 来源：src/components/buff 目录下的通用状态组件，以及 src/pages/07 各副本 _components 目录里的状态组件。
+ * 名称与说明取旧项目的中文文案；同一组件按层数切换图标的，每个游戏状态 ID 各记一条。
+ */
+export const buffRecords = [
+  // 通用的 21 个状态组件；DamageUp 与 SustainedDamage 各有两个图标，对应两个状态 ID。
+  {
+    id: '214152',
+    name: '毒属性耐性降低',
+    description: '受到毒属性攻击的伤害增加',
+    icons: ['https://asset.xivstrat.cn/ui/icon/214000/214152_hr1.tex?format=png'],
+    nameVariant: 'yellow',
+    notes: '图标待更新，旧项目此处复制的魔法易伤图标',
+  },
+  {
+    id: '214224',
+    name: '免除方向要求',
+    description: '具有方向要求的技能击中时默认方向正确',
+    icons: ['buff/214224.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215003',
+    name: '止步',
+    description: '无法自由移动',
+    icons: ['buff/215003.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215004',
+    name: '眩晕',
+    description: '无法做出任何行动',
+    icons: ['buff/215004.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215020',
+    name: '受伤加重',
+    description: '受到攻击的伤害增加',
+    icons: ['buff/215020.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215028',
+    name: '火属性耐性提升',
+    description: '对火属性的耐性有所提高',
+    icons: ['buff/215028.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215044',
+    name: '击倒',
+    description: '被击倒在地，无法移动或发动技能',
+    icons: ['buff/215044.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215053',
+    name: '物理受伤加重',
+    description: '受到物理攻击的伤害增加',
+    icons: ['buff/215053.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215057',
+    name: '魔法受伤加重',
+    description: '受到魔法攻击的伤害增加',
+    icons: ['buff/215057.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215067',
+    name: '持续伤害',
+    description: '无属性持续伤害，体力逐渐流失',
+    icons: ['buff/215067.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215076',
+    name: '体力衰减',
+    description: '体力最大值降低',
+    icons: ['buff/215076.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215078',
+    name: '魔力衰减',
+    description: '魔力最大值降低',
+    icons: ['buff/215078.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215503',
+    name: '死亡宣告',
+    description: '倒计时为0时会陷入无法战斗状态',
+    icons: ['buff/215503.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215519',
+    name: '伤害提高',
+    description: '攻击所造成的伤害提高',
+    icons: ['buff/215519.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215520',
+    name: '伤害降低',
+    description: '攻击所造成的伤害降低',
+    icons: ['buff/215520.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215529',
+    name: '水毒',
+    description: '水属性持续伤害，体力逐渐流失',
+    icons: ['buff/215529.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215530',
+    name: '出血',
+    description: '无属性持续伤害，体力逐渐流失',
+    icons: ['buff/215530.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215595',
+    name: '火属性耐性大幅降低',
+    description: '对抗火属性的耐性有显著降低',
+    icons: ['buff/215595.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215597',
+    name: '雷属性耐性大幅降低',
+    description: '对抗雷属性的耐性有显著降低',
+    icons: ['buff/215597.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215769',
+    name: '下陷',
+    description: '身体逐渐下沉，移动速度逐渐降低，身体完全沉下去会陷入无法战斗状态',
+    icons: ['buff/215769.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215786',
+    name: '斩击耐性降低',
+    description: '对抗斩击攻击的耐性有所降低',
+    icons: ['buff/215786.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '217061',
+    name: '伤害提高',
+    description: '攻击所造成的伤害提高',
+    icons: ['buff/217061.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '219941',
+    name: '持续伤害',
+    description: '无属性持续伤害，体力逐渐流失',
+    icons: ['buff/219941.webp'],
+    nameVariant: 'yellow',
+  },
+
+  // m5s
+  {
+    id: '214280',
+    name: '蹦迪',
+    description:
+      '收到了邀请，不跳舞就浑身难受，效果时间结束时身体会擅自摆起舞姿，此时未在聚光灯下则会发生事故',
+    icons: ['buff/07/m5s/214280.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214281',
+    name: '音频炸弹 α',
+    description:
+      '被设置了音频炸弹，效果时间结束时会发生爆炸。爆炸时与另一种音频炸弹相撞可以降低爆炸威力，相同或3个以上的音频炸弹接触时会引发大爆炸',
+    icons: ['buff/07/m5s/214281.webp'],
+    nameVariant: 'amber',
+  },
+  {
+    id: '214282',
+    name: '音频炸弹 β',
+    description:
+      '被设置了音频炸弹，效果时间结束时会发生爆炸。爆炸时与另一种音频炸弹相撞可以降低爆炸威力，相同或3个以上的音频炸弹接触时会引发大爆炸',
+    icons: ['buff/07/m5s/214282.webp'],
+    nameVariant: 'indigo',
+  },
+  {
+    id: '214283',
+    name: '完美节奏',
+    description: '完美跳完了整场登天夜狂热，情绪高亢。攻击所造成的伤害提高',
+    icons: ['buff/07/m5s/214283.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214284',
+    name: '高光时刻',
+    description: '完成了舞步的收尾姿势，注意力过于集中在摆姿势，自身所受魔法伤害提高',
+    icons: ['buff/07/m5s/214284.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214285',
+    name: '至暗时刻',
+    description: '没能完成舞步的收尾姿势，狠狠摔了一跤，自身所受魔法伤害大幅提高',
+    icons: ['buff/07/m5s/214285.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214286',
+    name: '伴舞波动耐性降低',
+    description: '对抗伴舞波动的耐性有显著降低',
+    icons: ['buff/07/m5s/214286.webp'],
+    nameVariant: 'yellow',
+  },
+
+  // m6s
+  {
+    id: '214273',
+    name: '中暑',
+    description: '身处酷暑环境，体力逐渐流失',
+    icons: ['buff/07/m6s/214273.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214274',
+    name: '翅膀标记',
+    description: '身体被画上了翅膀。效果时间结束时向正前方移动',
+    icons: ['buff/07/m6s/214274.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214275',
+    name: '暖色调',
+    description: '受到暖色爆弹怪的影响，体内的属性以太发生了偏移。再次受到同种攻击时伤害大幅提高',
+    icons: ['buff/07/m6s/214275.webp'],
+    nameVariant: 'orange',
+  },
+  {
+    id: '214276',
+    name: '冷色调',
+    description: '受到冷色爆弹怪的影响，体内的属性以太发生了偏移。再次受到同种攻击时伤害大幅提高',
+    icons: ['buff/07/m6s/214276.webp'],
+    nameVariant: 'blue',
+  },
+  {
+    id: '214277',
+    name: '黏黏慕斯怪',
+    description: '身体被粘性物质包裹，无法移动。效果时间结束时发生爆炸',
+    icons: ['buff/07/m6s/214277.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214278',
+    name: '热积蓄',
+    description: '体内积蓄着热量。效果时间结束时，以自身为中心发动范围攻击',
+    icons: ['buff/07/m6s/214278.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214288',
+    name: '重热积蓄',
+    description: '体内积蓄着热量。效果时间结束时，以自身为中心发动范围攻击',
+    icons: ['buff/07/m6s/214288.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '219486',
+    name: '生气猫',
+    description: '没能抢到以太，气急败坏中',
+    icons: ['buff/07/m6s/219486.webp'],
+    nameVariant: 'yellow',
+  },
+
+  // m7s：荆棘生死战的四个等级
+  {
+    id: '214260',
+    name: '荆棘生死战 I',
+    description: '身体被荆棘连接，体力逐渐流失',
+    icons: ['buff/07/m7s/214260.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214261',
+    name: '荆棘生死战 II',
+    description: '身体被荆棘连接，体力逐渐流失',
+    icons: ['buff/07/m7s/214261.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214262',
+    name: '荆棘生死战 III',
+    description: '身体被荆棘连接，体力加剧流失',
+    icons: ['buff/07/m7s/214262.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214263',
+    name: '荆棘生死战 IV',
+    description: '身体被荆棘连接，体力严重流失',
+    icons: ['buff/07/m7s/214263.webp'],
+    nameVariant: 'yellow',
+  },
+
+  // m8s1
+  {
+    id: '214264',
+    name: '风之戒律',
+    description: '身体被风属性以太缠绕，无法对同属性的狼首造成伤害',
+    icons: ['buff/07/m8s1/214264.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214265',
+    name: '土之戒律',
+    description: '身体被土属性以太缠绕，无法对同属性的狼首造成伤害',
+    icons: ['buff/07/m8s1/214265.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214266',
+    name: '土之咒痕',
+    description: '受到了土属性的诅咒，效果时间结束时陷入无法战斗状态。该状态在接触土以太块时解除',
+    icons: ['buff/07/m8s1/214266.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214267',
+    name: '风之咒痕',
+    description: '受到了风属性的诅咒，效果时间结束时陷入无法战斗状态。该状态在接触风以太块时解除',
+    icons: ['buff/07/m8s1/214267.webp'],
+    nameVariant: 'yellow',
+  },
+
+  // m8s2
+  {
+    id: '214268',
+    name: '大地的束缚',
+    description: '身体被魔咒束缚在地面上，无法跳跃',
+    icons: ['buff/07/m8s2/214268.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214269',
+    name: '风之残响',
+    description: '体内残留着风属性的魔力。效果时间结束时对周围发动魔法',
+    icons: ['buff/07/m8s2/214269.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214270',
+    name: '土之残响',
+    description: '体内残留着土属性的魔力。效果时间结束时对周围发动魔法',
+    icons: ['buff/07/m8s2/214270.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214271',
+    name: '孤狼的近咒',
+    description: '与受到同种诅咒的人距离过远时会引发大爆炸',
+    icons: ['buff/07/m8s2/214271.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '214272',
+    name: '孤狼的远咒',
+    description: '与受到同种诅咒的人距离过近时会引发大爆炸',
+    icons: ['buff/07/m8s2/214272.webp'],
+    nameVariant: 'yellow',
+  },
+  {
+    id: '215370',
+    name: '无法使用传送装置',
+    description: '传送对身体造成了负担，暂时无法使用传送装置',
+    icons: ['buff/07/m8s2/215370.webp'],
+    nameVariant: 'yellow',
+  },
+] as const satisfies readonly AssetRecord[]
+
+export type BuffId = (typeof buffRecords)[number]['id']
