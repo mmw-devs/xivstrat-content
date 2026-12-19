@@ -1,0 +1,16 @@
+{
+  "key": "214264",
+  "gameId": "214264",
+  "name": "风之戒律",
+  "description": "身体被风属性以太缠绕，无法对同属性的狼首造成伤害",
+  "icons": [
+    "buff/07/m8s1/214264.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

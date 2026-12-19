@@ -1,0 +1,16 @@
+{
+  "key": "219941",
+  "gameId": "219941",
+  "name": "持续伤害",
+  "description": "无属性持续伤害，体力逐渐流失",
+  "icons": [
+    "buff/219941.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

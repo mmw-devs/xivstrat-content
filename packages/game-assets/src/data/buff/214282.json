@@ -1,0 +1,16 @@
+{
+  "key": "214282",
+  "gameId": "214282",
+  "name": "音频炸弹 β",
+  "description": "被设置了音频炸弹，效果时间结束时会发生爆炸。爆炸时与另一种音频炸弹相撞可以降低爆炸威力，相同或3个以上的音频炸弹接触时会引发大爆炸",
+  "icons": [
+    "buff/07/m5s/214282.webp"
+  ],
+  "nameVariant": "indigo",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

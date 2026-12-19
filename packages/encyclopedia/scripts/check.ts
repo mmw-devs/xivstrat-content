@@ -22,16 +22,16 @@ console.log(
 
 const linkedKeys = new Set(
   entries.flatMap((entry) =>
-    entry.asset ? [`${entry.asset.kind}:${entry.asset.id}`] : [],
+    entry.asset ? [`${entry.asset.kind}:${entry.asset.key}`] : [],
   ),
 )
 const unlinked = assets.filter(
-  (asset) => !linkedKeys.has(`${asset.kind}:${asset.id}`),
+  (asset) => !linkedKeys.has(`${asset.kind}:${asset.key}`),
 )
 if (unlinked.length > 0) {
   console.log(
     `  尚未生成词条的素材：${unlinked.length} 条（${unlinked
-      .map((asset) => `${asset.kind}:${asset.id}`)
+      .map((asset) => `${asset.kind}:${asset.key}`)
       .join('、')}）`,
   )
 }

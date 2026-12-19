@@ -1,0 +1,13 @@
+{
+  "key": "any",
+  "name": "任一角色",
+  "icons": [
+    "pixi/role/any.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "key": "215769",
+  "gameId": "215769",
+  "name": "下陷",
+  "description": "身体逐渐下沉，移动速度逐渐降低，身体完全沉下去会陷入无法战斗状态",
+  "icons": [
+    "buff/215769.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

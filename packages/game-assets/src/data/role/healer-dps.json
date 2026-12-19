@@ -1,0 +1,14 @@
+{
+  "key": "healer-dps",
+  "name": "H/D",
+  "icons": [
+    "pixi/role/healer.png",
+    "pixi/role/dps.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+  }
+}

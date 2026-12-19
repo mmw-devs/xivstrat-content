@@ -110,13 +110,20 @@ export function scanLegacy(root: string): LegacyExpected | null {
   }
 }
 
-/** 对比旧项目实际出现的标识与当前目录里的标识。 */
+/** 把旧项目的素材标识转换成内容键：角色/职业规范化大小写与分隔符，其余类别保持原样。 */
+export function legacyIdToKey(kind: AssetKind, id: string): string {
+  return kind === 'role' || kind === 'job'
+    ? id.replace(/\|/g, '-').replace(/_/g, '-').toLowerCase()
+    : id
+}
+
+/** 对比旧项目实际出现的标识（转换为内容键后）与当前目录里的内容键。 */
 export function compareCoverage(
   expected: LegacyExpected,
   actual: Record<AssetKind, readonly string[]>,
 ): CoverageMismatch[] {
   return ASSET_KINDS.map((kind) => {
-    const expectedIds = new Set(expected[kind])
+    const expectedIds = new Set(expected[kind].map((id) => legacyIdToKey(kind, id)))
     const actualIds = new Set(actual[kind])
     return {
       kind,

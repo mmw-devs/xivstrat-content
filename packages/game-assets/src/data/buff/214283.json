@@ -1,0 +1,16 @@
+{
+  "key": "214283",
+  "gameId": "214283",
+  "name": "完美节奏",
+  "description": "完美跳完了整场登天夜狂热，情绪高亢。攻击所造成的伤害提高",
+  "icons": [
+    "buff/07/m5s/214283.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

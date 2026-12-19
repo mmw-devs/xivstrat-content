@@ -1,0 +1,16 @@
+{
+  "key": "215028",
+  "gameId": "215028",
+  "name": "火属性耐性提升",
+  "description": "对火属性的耐性有所提高",
+  "icons": [
+    "buff/215028.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

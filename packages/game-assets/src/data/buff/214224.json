@@ -1,0 +1,16 @@
+{
+  "key": "214224",
+  "gameId": "214224",
+  "name": "免除方向要求",
+  "description": "具有方向要求的技能击中时默认方向正确",
+  "icons": [
+    "buff/214224.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

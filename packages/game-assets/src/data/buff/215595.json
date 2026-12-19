@@ -1,0 +1,16 @@
+{
+  "key": "215595",
+  "gameId": "215595",
+  "name": "火属性耐性大幅降低",
+  "description": "对抗火属性的耐性有显著降低",
+  "icons": [
+    "buff/215595.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

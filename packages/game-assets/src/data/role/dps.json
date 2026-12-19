@@ -1,0 +1,13 @@
+{
+  "key": "dps",
+  "name": "D",
+  "icons": [
+    "pixi/role/dps.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+  }
+}

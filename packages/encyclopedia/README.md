@@ -18,7 +18,7 @@ interface Entry {
   id: string
   title: string
   aliases: readonly string[]
-  asset?: { kind: AssetKind; id: string } // 关联的素材，可省略
+  asset?: { kind: AssetKind; key: string } // 关联的素材，可省略
   body: readonly Paragraph[] // 正文，段落由文字节点和引用节点组成
   origin: 'catalog' | 'authored'
 }
@@ -30,7 +30,7 @@ type InlineNode =
 type Paragraph = readonly InlineNode[]
 ```
 
-- `id` 是稳定标识。素材词条用「类别:标识」，例如 `buff:215520`；独立概念建议用 `concept:` 前缀，例如 `concept:damage-formula`。
+- `id` 是稳定标识。素材词条用「类别:素材内容键」，例如 `buff:215520`、`job:pld`；独立概念建议用 `concept:` 前缀，例如 `concept:damage-formula`。
 - `body` 是结构化的段落数组，词条正文内部的其他词条通过 `type: 'ref'` 节点显式引用。攻略正文中词条标题/别名的自动识别由站点增强层完成，不改写词条正文的引用关系；站点侧可以用 `termOverrides` 处理重复词、`stopWords` 停用自动匹配。
 - `label` 是显示在正文里的文字；省略时由渲染方使用目标词条的标题。
 - 可以用 `src/helpers.ts` 导出的 `text`、`ref`、`paragraph` 手工构造正文。
@@ -39,12 +39,12 @@ type Paragraph = readonly InlineNode[]
 
 调用 `compileEntries` 时传入素材目录的全部素材（`listAllAssets()`），会为每条**名称非空**的素材生成一条基础词条：
 
-- 词条标识为 `素材类别:素材标识`（由 `assetEntryId` 生成）；
+- 词条标识为 `素材类别:素材内容键`（由 `assetEntryId` 生成）；
 - 标题取素材名称；
 - 正文取素材的说明文字；没有说明时正文为空；
 - 来源标记为 `origin: 'catalog'`。
 
-名称为空的素材不会自动生成词条。当前目录里有 4 条这样的素材：`role:boss`、`role:enemy_level1`、`entity:061712`、`entity:061707`；如果以后要给它们写解释，需要在手工词条里提供标题。
+名称为空的素材不会自动生成词条。当前目录里有 4 条这样的素材：`role:boss`、`role:enemy-level1`、`entity:061712`、`entity:061707`；如果以后要给它们写解释，需要在手工词条里提供标题。
 
 ## 手工词条与补充
 
@@ -52,7 +52,7 @@ type Paragraph = readonly InlineNode[]
 
 - `id` 与某条基础词条相同（例如 `buff:215520`）时，就是给那条词条补充内容：提供了 `title`、`aliases`、`body` 就覆盖对应字段；省略 `body` 时继续使用素材说明生成的正文；来源改为 `authored`。
 - `id` 不与素材词条对应时，就是一条独立词条，必须提供非空 `title`。
-- `asset` 可以省略：如果 `id` 正好是某条素材的词条标识（例如 `entity:061712`），会自动关联那条素材。独立概念也可以用 `asset` 主动关联一条素材。显式填写的素材必须存在，且不能与同名的素材词条指向不同素材。
+- `asset` 可以省略：如果 `id` 正好是某条素材的词条标识（例如 `entity:061712`），会自动关联那条素材。独立概念也可以用 `asset` 主动关联一条素材（写成 `{ kind, key }`）。显式填写的素材必须存在，且不能与同名的素材词条指向不同素材。
 - `aliases` 会去掉空白和重复项，并参与站点增强层的攻略正文自动匹配（标题优先于别名，重复词由站点配置消歧）。
 
 示例：
@@ -89,7 +89,7 @@ export const authoredEntries = [
 - 3 条状态补充说明：`buff:215020`（受伤加重）、`buff:215053`（物理受伤加重）、`buff:215057`（魔法受伤加重）；
 - 19 条通用概念：受到的伤害、物理伤害、魔法伤害、减伤、无敌、一仇、死刑、点名、引导、分摊、踩塔（别名“塔”）、读条、狂暴、直线范围攻击、环形范围攻击（别名“月环”）、圆形范围攻击（别名“钢铁”）、分散、连线（别名“拉线”）、击飞（别名“击退”）。
 
-素材目录可生成 95 条基础词条，其中 3 条被手工补充覆盖；最终共 114 条词条（92 条素材来源 + 22 条人工来源）。当前素材目录中 4 条空名称素材没有词条（`role:boss`、`role:enemy_level1`、`entity:061712`、`entity:061707`）。素材目录的说明是事实唯一来源，自动词条的正文是从目录说明编译出的快照；手工词条只补充解释和关联，不另写一份素材事实。`docs/data-gaps-report.md` 记录缺口和降级/阻断规则。
+素材目录可生成 95 条基础词条，其中 3 条被手工补充覆盖；最终共 114 条词条（92 条素材来源 + 22 条人工来源）。当前素材目录中 4 条空名称素材没有词条（`role:boss`、`role:enemy-level1`、`entity:061712`、`entity:061707`）。素材目录的说明是事实唯一来源，自动词条的正文是从目录说明编译出的快照；手工词条只补充解释和关联，不另写一份素材事实。`docs/data-gaps-report.md` 记录缺口和降级/阻断规则。
 
 ## 图形化编辑器
 

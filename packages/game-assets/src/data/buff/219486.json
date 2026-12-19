@@ -1,0 +1,16 @@
+{
+  "key": "219486",
+  "gameId": "219486",
+  "name": "生气猫",
+  "description": "没能抢到以太，气急败坏中",
+  "icons": [
+    "buff/07/m6s/219486.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "key": "214288",
+  "gameId": "214288",
+  "name": "重热积蓄",
+  "description": "体内积蓄着热量。效果时间结束时，以自身为中心发动范围攻击",
+  "icons": [
+    "buff/07/m6s/214288.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

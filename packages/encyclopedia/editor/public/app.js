@@ -99,7 +99,7 @@ function cleanDraft(draft) {
     result.aliases = [...new Set(draft.aliases.map((alias) => String(alias).trim()).filter(Boolean))]
   }
   if (draft.asset && typeof draft.asset === 'object') {
-    result.asset = { kind: draft.asset.kind, id: draft.asset.id }
+    result.asset = { kind: draft.asset.kind, key: draft.asset.key }
   }
   if (draft.body !== undefined) result.body = clone(draft.body)
   return result
@@ -434,7 +434,7 @@ function renderCatalogView() {
     ? `<div class="field"><span class="field-label">别名</span><div class="readonly-box">${escapeHtml(entry.aliases.join('、'))}</div></div>`
     : ''
   const assetText = entry.asset
-    ? `<div class="field"><span class="field-label">关联素材</span><div class="readonly-box"><code>${escapeHtml(entry.asset.kind)}:${escapeHtml(entry.asset.id)}</code></div></div>`
+    ? `<div class="field"><span class="field-label">关联素材</span><div class="readonly-box"><code>${escapeHtml(entry.asset.kind)}:${escapeHtml(entry.asset.key)}</code></div></div>`
     : ''
   $('#editor-content').innerHTML = `<div class="editor-header">
       <div>
@@ -535,10 +535,10 @@ function renderEditor() {
   const assetField = base
     ? `<div class="field">
         <span class="field-label">关联素材</span>
-        <div class="readonly-box">${base.asset ? `<code>${escapeHtml(base.asset.kind)}:${escapeHtml(base.asset.id)}</code>` : '无'}（由素材目录基础词条自动关联）</div>
+        <div class="readonly-box">${base.asset ? `<code>${escapeHtml(base.asset.kind)}:${escapeHtml(base.asset.key)}</code>` : '无'}（由素材目录基础词条自动关联）</div>
       </div>`
     : (() => {
-        const currentAsset = state.working.asset ? `${state.working.asset.kind}:${state.working.asset.id}` : ''
+        const currentAsset = state.working.asset ? `${state.working.asset.kind}:${state.working.asset.key}` : ''
         const optionsByKind = new Map()
         for (const asset of state.assets) {
           if (!optionsByKind.has(asset.kind)) optionsByKind.set(asset.kind, [])
@@ -549,7 +549,7 @@ function renderEditor() {
             const options = optionsByKind
               .get(kind)
               .map((asset) => {
-                const value = `${asset.kind}:${asset.id}`
+                const value = `${asset.kind}:${asset.key}`
                 const name = asset.name || '（无名称）'
                 return `<option value="${escapeHtml(value)}" ${currentAsset === value ? 'selected' : ''}>${escapeHtml(name)} · ${escapeHtml(value)}</option>`
               })
@@ -684,7 +684,7 @@ function bindForm() {
       if (!assetSelect.value) delete state.working.asset
       else {
         const [kind, ...rest] = assetSelect.value.split(':')
-        state.working.asset = { kind, id: rest.join(':') }
+        state.working.asset = { kind, key: rest.join(':') }
       }
       markDirty()
     })

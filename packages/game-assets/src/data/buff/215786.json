@@ -1,0 +1,16 @@
+{
+  "key": "215786",
+  "gameId": "215786",
+  "name": "斩击耐性降低",
+  "description": "对抗斩击攻击的耐性有所降低",
+  "icons": [
+    "buff/215786.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

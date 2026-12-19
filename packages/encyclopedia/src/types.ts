@@ -3,7 +3,7 @@ import type { Asset, AssetKind } from '@xivstrat/game-assets'
 /** 词条关联到游戏素材目录中的哪一条素材。 */
 export interface AssetRef {
   readonly kind: AssetKind
-  readonly id: string
+  readonly key: string
 }
 
 /** 正文里的一段普通文字。 */

@@ -1,0 +1,16 @@
+{
+  "key": "214285",
+  "gameId": "214285",
+  "name": "至暗时刻",
+  "description": "没能完成舞步的收尾姿势，狠狠摔了一跤，自身所受魔法伤害大幅提高",
+  "icons": [
+    "buff/07/m5s/214285.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "key": "214271",
+  "gameId": "214271",
+  "name": "孤狼的近咒",
+  "description": "与受到同种诅咒的人距离过远时会引发大爆炸",
+  "icons": [
+    "buff/07/m8s2/214271.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

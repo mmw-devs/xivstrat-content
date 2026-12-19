@@ -1,0 +1,16 @@
+{
+  "key": "215004",
+  "gameId": "215004",
+  "name": "眩晕",
+  "description": "无法做出任何行动",
+  "icons": [
+    "buff/215004.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

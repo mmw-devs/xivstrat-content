@@ -1,0 +1,16 @@
+{
+  "key": "215053",
+  "gameId": "215053",
+  "name": "物理受伤加重",
+  "description": "受到物理攻击的伤害增加",
+  "icons": [
+    "buff/215053.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

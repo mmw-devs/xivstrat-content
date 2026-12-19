@@ -1,0 +1,14 @@
+{
+  "key": "pld",
+  "gameId": "PLD",
+  "name": "骑士",
+  "icons": [
+    "pixi/job/PLD.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/JobIcon.astro"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "key": "215370",
+  "gameId": "215370",
+  "name": "无法使用传送装置",
+  "description": "传送对身体造成了负担，暂时无法使用传送装置",
+  "icons": [
+    "buff/07/m8s2/215370.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

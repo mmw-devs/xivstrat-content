@@ -1,0 +1,14 @@
+{
+  "key": "vpr",
+  "gameId": "VPR",
+  "name": "蝰蛇",
+  "icons": [
+    "pixi/job/VPR.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/JobIcon.astro"
+  }
+}

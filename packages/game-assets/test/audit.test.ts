@@ -3,26 +3,37 @@ import test from 'node:test'
 import { auditCatalog, rawRecordsByKind } from '../src/audit.ts'
 import type { AssetKind, AssetRecord } from '../src/types.ts'
 
+function record(overrides: Partial<AssetRecord> = {}): AssetRecord {
+  return {
+    key: 'same',
+    name: '甲',
+    icons: ['role/same.webp'],
+    status: 'active',
+    iconStatus: 'ok',
+    source: { type: 'manual', ref: '测试' },
+    ...overrides,
+  }
+}
+
 test('目录自检：结构没有错误，已知缺口被列为提醒', () => {
   const issues = auditCatalog()
   const errors = issues.filter((issue) => issue.severity === 'error')
   assert.deepEqual(errors, [])
 
-  const keys = issues.map((issue) => `${issue.kind}:${issue.id}:${issue.code}`)
+  const keys = issues.map((issue) => `${issue.kind}:${issue.key}:${issue.code}`)
   assert.ok(keys.includes('role:boss:empty-name'))
-  assert.ok(keys.includes('role:enemy_level1:empty-name'))
+  assert.ok(keys.includes('role:enemy-level1:empty-name'))
   assert.ok(keys.includes('entity:061712:empty-name'))
   assert.ok(keys.includes('entity:061707:empty-name'))
-  assert.ok(keys.includes('buff:214152:absolute-url'))
   assert.ok(keys.includes('buff:214152:placeholder-icon'))
 })
 
-test('目录自检能发现重复标识和空字段', () => {
+test('目录自检能发现重复键和空字段', () => {
   const records: Record<AssetKind, readonly AssetRecord[]> = {
     role: [
-      { id: 'same', name: '甲', icons: ['pixi/role/any.png'] },
-      { id: 'same', name: '', icons: [] },
-      { id: 'same', name: '乙', icons: [''] },
+      record(),
+      record({ name: '', icons: [] }),
+      record({ key: 'other', name: '乙', icons: [''] }),
     ],
     job: [],
     buff: [],
@@ -32,16 +43,44 @@ test('目录自检能发现重复标识和空字段', () => {
 
   const issues = auditCatalog(records)
   const codes = issues.map((issue) => issue.code)
-  assert.ok(codes.includes('duplicate-id'))
+  assert.ok(codes.includes('duplicate-key'))
   assert.ok(codes.includes('missing-name'))
   assert.ok(codes.includes('missing-icons'))
   assert.ok(codes.includes('empty-icon'))
 })
 
-test('各类原始记录数量', () => {
-  assert.equal(rawRecordsByKind.role.length, 17)
-  assert.equal(rawRecordsByKind.job.length, 27)
-  assert.equal(rawRecordsByKind.buff.length, 52)
-  assert.equal(rawRecordsByKind.action.length, 1)
-  assert.equal(rawRecordsByKind.entity.length, 2)
+test('目录自检能发现新模型里的结构问题', () => {
+  const records: Record<AssetKind, readonly AssetRecord[]> = {
+    role: [
+      record({ key: 'Bad_Key' }),
+      record({ key: 'game', gameId: 123 as never }),
+      record({ key: 'icon', icons: ['role/other.webp'] }),
+      record({ key: 'source', source: { type: 'manual', ref: '' } }),
+      record({ key: 'retired', status: 'retired' }),
+      record({ key: 'replacement', replacedBy: 'job:missing' }),
+    ],
+    job: [],
+    buff: [],
+    action: [],
+    entity: [],
+  }
+
+  const codes = auditCatalog(records).map((issue) => issue.code)
+  assert.ok(codes.includes('invalid-key'))
+  assert.ok(codes.includes('invalid-game-id'))
+  assert.ok(codes.includes('nonstandard-icon'))
+  assert.ok(codes.includes('invalid-source'))
+  assert.ok(codes.includes('invalid-replacement'))
+  assert.ok(codes.includes('unknown-replacement'))
+})
+
+test('各类原始记录都非空，且键在类别内唯一', () => {
+  for (const kind of ['role', 'job', 'buff', 'action', 'entity'] as const) {
+    const records = rawRecordsByKind[kind]
+    assert.ok(records.length > 0, kind)
+    const keys = records.map((item) => item.key)
+    assert.equal(new Set(keys).size, keys.length, kind)
+  }
+  const total = Object.values(rawRecordsByKind).reduce((sum, records) => sum + records.length, 0)
+  assert.equal(total, 99)
 })
