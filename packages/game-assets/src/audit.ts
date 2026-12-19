@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { rawRecordsByKind } from './records.ts'
 import { ASSET_KINDS, ASSET_KIND_LABELS, isAssetKind } from './kinds.ts'
 import { ASSET_KEY_PATTERN, ASSET_SOURCE_TYPES, ASSET_STATUSES, ICON_STATUSES } from './types.ts'
+import { defaultIconPath, isStandardIconPath } from './icons.ts'
 import type { AssetKind, AssetRecord } from './types.ts'
 
 export { ASSET_KINDS, ASSET_KIND_LABELS } from './kinds.ts'
@@ -155,20 +156,20 @@ export function auditCatalog(
       if (record.icons.length === 0) {
         issues.push({ severity: 'error', kind, key, code: 'missing-icons', message: '没有配置图标' })
       }
-      const canonical = `${kind}/${key}.webp`
+      const canonical = defaultIconPath(kind, key)
       for (const icon of record.icons) {
         const iconPath = typeof icon === 'string' ? icon.trim() : ''
         if (iconPath === '') {
           issues.push({ severity: 'error', kind, key, code: 'empty-icon', message: '存在空的图标路径' })
           continue
         }
-        if (iconPath !== canonical && !allowlist.has(iconPath)) {
+        if (!isStandardIconPath(kind, key, iconPath) && !allowlist.has(iconPath)) {
           issues.push({
             severity: 'error',
             kind,
             key,
             code: 'nonstandard-icon',
-            message: `图标既不是规范路径 ${canonical}，也不在只减不增的旧图标允许名单里：${iconPath}`,
+            message: `图标既不是规范路径 ${canonical} 或版本化路径 ${kind}/${key}@<内容哈希>.webp，也不在只减不增的旧图标允许名单里：${iconPath}`,
           })
         }
       }

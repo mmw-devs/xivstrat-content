@@ -1,6 +1,8 @@
 node_modules/
 dist/
+packages/game-assets/src/generated/
 packages/encyclopedia/dist/
+packages/game-assets/src/generated/
 packages/encyclopedia/encyclopedia.html
 packages/game-assets/catalog.html
 *.tmp-*

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "currentVersion": "0.3.0",
+  "versions": [
+    {
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "registry": "releases/v0.3.0/registry.json",
+      "migration": "releases/v0.3.0/migration.json",
+      "registrySha256": "4481cba56bacf2a7d375a5370baae0716cff785bc030fab6a5deea5ca2d89e0f",
+      "migrationSha256": "623643b9443ec678af68a9a21d779f56fde07789f7428f6733ac5c9b097dcce1"
+    }
+  ]
+}

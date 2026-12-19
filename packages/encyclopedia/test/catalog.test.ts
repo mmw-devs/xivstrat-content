@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { listAllAssets } from '@xivstrat/game-assets'
+import { listAllAssets } from '@mmw-devs/xivstrat-reference'
 import { authoredEntries, compileEntries } from '../src/index.ts'
 import { assetEntryId } from '../src/helpers.ts'
 

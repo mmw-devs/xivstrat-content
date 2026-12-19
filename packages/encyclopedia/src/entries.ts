@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ASSET_KEY_PATTERN, isAssetKind } from '@xivstrat/game-assets'
-import type { AssetKind } from '@xivstrat/game-assets'
+import { ASSET_KEY_PATTERN, isAssetKind } from '@mmw-devs/xivstrat-reference'
+import type { AssetKind } from '@mmw-devs/xivstrat-reference'
 import type { EntryDraft } from './types.ts'
 
 /**

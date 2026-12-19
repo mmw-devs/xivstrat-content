@@ -4,7 +4,16 @@ import { fileURLToPath } from 'node:url'
 import { ASSET_KINDS } from './kinds.ts'
 import type { AssetKind, AssetRecord } from './types.ts'
 
-const dataRoot = fileURLToPath(new URL('../../../data/game-assets/', import.meta.url))
+function findDataRoot(): string {
+  const candidates = ['./data/game-assets/', '../../../data/game-assets/']
+  for (const candidate of candidates) {
+    const dir = fileURLToPath(new URL(candidate, import.meta.url))
+    if (fs.existsSync(dir)) return dir
+  }
+  throw new Error('找不到 data/game-assets 目录；发布包应由构建脚本把数据复制到 dist/data/game-assets/')
+}
+
+const dataRoot = findDataRoot()
 
 function readKind(kind: AssetKind): readonly AssetRecord[] {
   const dir = path.join(dataRoot, kind)

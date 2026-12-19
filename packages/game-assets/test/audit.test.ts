@@ -84,3 +84,22 @@ test('各类原始记录都非空，且键在类别内唯一', () => {
   const total = Object.values(rawRecordsByKind).reduce((sum, records) => sum + records.length, 0)
   assert.equal(total, 99)
 })
+
+test('目录自检接受带内容哈希的版本化图标路径，拒绝格式不对的哈希', () => {
+  const records: Record<AssetKind, readonly AssetRecord[]> = {
+    role: [
+      record({ key: 'changed', icons: ['role/changed@0123abcd.webp'] }),
+      record({ key: 'badhash', icons: ['role/badhash@not-a-hash.webp'] }),
+      record({ key: 'wrongkey', icons: ['role/other@0123abcd.webp'] }),
+    ],
+    job: [],
+    buff: [],
+    action: [],
+    entity: [],
+  }
+  const issues = auditCatalog(records)
+  const nonstandard = issues.filter((issue) => issue.code === 'nonstandard-icon').map((issue) => issue.key)
+  assert.ok(!nonstandard.includes('changed'))
+  assert.ok(nonstandard.includes('badhash'))
+  assert.ok(nonstandard.includes('wrongkey'))
+})

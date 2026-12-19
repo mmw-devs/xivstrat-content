@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listAllAssets } from '@xivstrat/game-assets'
+import { listAllAssets } from '@mmw-devs/xivstrat-reference'
 import {
   authoredEntries,
   compileEntries,
