@@ -112,4 +112,4 @@ npm run assets:new -- --help   # 查看新增素材参数（实际运行时传 -
 
 `scripts/build-preview.ts` 生成的 `catalog.html` 按类别展示全部条目的图标、内容键、游戏标识、名称和说明，支持按名称、内容键、说明搜索。`catalog.html` 不入库；`--check` 在文件缺失或与重新生成结果不一致时以非零退出码结束。
 
-新增素材的骨架由 `npm run assets:new -- --kind=<类别> --key=<内容键> [--game-id=<游戏标识>] --source-ref=<依据>` 生成，详见 `docs/content-workflow.md`。
+新增素材的骨架由 `npm run assets:new -- --kind=<类别> --key=<内容键> [--game-id=<游戏标识>] --source-ref=<依据>` 生成，详见 `docs/reference-workflow.md`。

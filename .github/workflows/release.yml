@@ -1,4 +1,4 @@
-name: Release content
+name: Release reference
 
 on:
   push:
@@ -55,5 +55,5 @@ jobs:
             exit 0
           fi
           gh api repos/mmw-devs/xivstrat-site/dispatches \
-            -f event_type=content-release \
+            -f event_type=reference-release \
             -F "client_payload[version]=$VERSION"
