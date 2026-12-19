@@ -1,0 +1,25 @@
+{
+  "id": "concept:targeted-mechanic",
+  "title": "点名",
+  "aliases": [
+    "点名机制"
+  ],
+  "body": [
+    [
+      {
+        "type": "text",
+        "text": "战斗机制中系统选中特定玩家施加标记、追踪或延迟攻击的处理方式。被点名的玩家通常需要走到指定位置、远离人群或与队友保持距离。"
+      }
+    ],
+    [
+      {
+        "type": "text",
+        "text": "相关概念："
+      },
+      {
+        "type": "ref",
+        "target": "concept:bait"
+      }
+    ]
+  ]
+}

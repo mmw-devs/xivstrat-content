@@ -1,0 +1,22 @@
+{
+  "id": "concept:shared-damage",
+  "title": "分摊",
+  "body": [
+    [
+      {
+        "type": "text",
+        "text": "由多名玩家共同承担一次范围伤害的机制。参与分摊的玩家越多，每人受到的伤害通常越低；需要玩家集合站位共同承受。"
+      }
+    ],
+    [
+      {
+        "type": "text",
+        "text": "相关概念："
+      },
+      {
+        "type": "ref",
+        "target": "concept:damage-taken"
+      }
+    ]
+  ]
+}

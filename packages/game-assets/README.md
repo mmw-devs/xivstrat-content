@@ -4,7 +4,7 @@
 
 它由三部分组成：
 
-- `src/data/<kind>/<key>.json`：每条素材一个 JSON 文件，记录内容键、可选的游戏标识、显示名、图标、状态、图标状态与来源；类别为 `role`、`job`、`buff`、`action`、`entity`。
+- `../../data/game-assets/<kind>/<key>.json`：每条素材一个 JSON 文件，记录内容键、可选的游戏标识、显示名、图标、状态、图标状态与来源；类别为 `role`、`job`、`buff`、`action`、`entity`。
 - `src/index.ts` 导出的查询函数：按类别和内容键或游戏标识查表，返回统一结构的素材信息，并附带把相对路径拼成图片地址的工具函数。
 - `src/audit.ts` 与 `scripts/`：字段自检、旧项目覆盖报告、预览页与新增素材骨架脚本。
 
@@ -17,7 +17,7 @@
 - **`status`** 为 `active` 或 `retired`；单条查询仍能返回退役记录，列表函数只返回 `active`。
 - **`iconStatus`** 为 `ok` 或 `placeholder`，占位图必须显式声明。
 - **`source`** 为 `{ type, ref, patch? }`，`type` 取 `game-data`、`patch-note`、`manual` 或 `legacy`。
-- 当前 `src/data/` 收录 99 条素材。多数来自旧站点代码迁移，因此 `source.type` 标为 `legacy`；旧图标路径与完整 URL 记录在只减不增的 `legacy-icon-allowlist.json` 中，新条目只允许相对路径 `<kind>/<key>.webp`。
+- 当前 `data/game-assets/` 收录 99 条素材。多数来自旧站点代码迁移，因此 `source.type` 标为 `legacy`；旧图标路径与完整 URL 记录在仓库根目录 `rules/legacy-icon-allowlist.json` 中（只减不增），新条目只允许相对路径 `<kind>/<key>.webp`。
 
 ## 用法
 

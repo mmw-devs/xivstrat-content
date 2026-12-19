@@ -2,7 +2,7 @@ import type { Entry } from './types.ts'
 
 export { compileEntries, validateEntries } from './compile.ts'
 export { assetEntryId, paragraph, ref, text } from './helpers.ts'
-export { authoredEntries } from './data/entries.ts'
+export { authoredEntries } from './entries.ts'
 export { resolveBody, resolveParagraph, resolveRefNode } from './resolve.ts'
 export type { ResolvedInlineNode } from './resolve.ts'
 export type {

@@ -1,0 +1,21 @@
+{
+  "id": "buff:215053",
+  "body": [
+    [
+      {
+        "type": "text",
+        "text": "受到的物理伤害增加。与泛用的受伤加重不同，它只影响物理属性攻击造成的伤害。"
+      }
+    ],
+    [
+      {
+        "type": "text",
+        "text": "相关概念："
+      },
+      {
+        "type": "ref",
+        "target": "concept:physical-damage"
+      }
+    ]
+  ]
+}

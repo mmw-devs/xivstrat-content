@@ -1,0 +1,33 @@
+{
+  "id": "concept:spread",
+  "title": "分散",
+  "aliases": [
+    "分散站位"
+  ],
+  "body": [
+    [
+      {
+        "type": "text",
+        "text": "多名玩家各自保持间距，避免彼此的点名或小范围攻击重叠的处理方式。常与需要集合站位的“分摊”相对。"
+      }
+    ],
+    [
+      {
+        "type": "text",
+        "text": "相关概念："
+      },
+      {
+        "type": "ref",
+        "target": "concept:targeted-mechanic"
+      },
+      {
+        "type": "text",
+        "text": "、"
+      },
+      {
+        "type": "ref",
+        "target": "concept:shared-damage"
+      }
+    ]
+  ]
+}

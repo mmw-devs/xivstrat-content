@@ -1,5 +1,5 @@
 import { ASSET_KINDS, isAssetKind } from './kinds.ts'
-import { rawRecordsByKind } from './data/index.ts'
+import { rawRecordsByKind } from './records.ts'
 import { ASSET_KEY_PATTERN } from './types.ts'
 import type { Asset, AssetKind, AssetRecord, AssetRef } from './types.ts'
 
@@ -8,7 +8,7 @@ export { ASSET_KEY_PATTERN, ASSET_SOURCE_TYPES, ASSET_STATUSES, ICON_STATUSES } 
 
 export { ASSET_KINDS, ASSET_KIND_LABELS, isAssetKind } from './kinds.ts'
 export { DEFAULT_ASSET_BASE_URL, resolveAssetUrl } from './url.ts'
-export { rawRecordsByKind } from './data/index.ts'
+export { rawRecordsByKind } from './records.ts'
 
 function buildIndex(records: readonly AssetRecord[], kind: AssetKind): ReadonlyMap<string, Asset> {
   const index = new Map<string, Asset>()

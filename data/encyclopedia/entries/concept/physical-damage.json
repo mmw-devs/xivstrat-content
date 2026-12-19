@@ -1,0 +1,22 @@
+{
+  "id": "concept:physical-damage",
+  "title": "物理伤害",
+  "body": [
+    [
+      {
+        "type": "text",
+        "text": "游戏中按属性划分的一类伤害，通常来自物理攻击。针对物理伤害的耐性降低或物理受伤加重会提高最终受到的物理伤害。"
+      }
+    ],
+    [
+      {
+        "type": "text",
+        "text": "相关概念："
+      },
+      {
+        "type": "ref",
+        "target": "concept:damage-taken"
+      }
+    ]
+  ]
+}

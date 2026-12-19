@@ -1,0 +1,22 @@
+{
+  "id": "concept:magic-damage",
+  "title": "魔法伤害",
+  "body": [
+    [
+      {
+        "type": "text",
+        "text": "游戏中按属性划分的一类伤害，通常来自魔法攻击。针对魔法伤害的耐性降低或魔法受伤加重会提高最终受到的魔法伤害。"
+      }
+    ],
+    [
+      {
+        "type": "text",
+        "text": "相关概念："
+      },
+      {
+        "type": "ref",
+        "target": "concept:damage-taken"
+      }
+    ]
+  ]
+}

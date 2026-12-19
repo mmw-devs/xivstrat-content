@@ -5,11 +5,18 @@ import { fileURLToPath } from 'node:url'
 import type { Asset } from '@xivstrat/game-assets'
 import { listAllAssets } from '@xivstrat/game-assets'
 import { compileEntries } from '../src/compile.ts'
-import { AUTHORED_ENTRIES_FILE } from '../src/data/entries.ts'
+import {
+  AUTHORED_ENTRIES_ROOT,
+  readAuthoredEntries,
+  readAuthoredEntryFiles,
+  removeAuthoredEntryFile,
+  resolveAuthoredEntryRelativePath,
+  writeAuthoredEntryFile,
+} from '../src/entries.ts'
 import type { Entry, EntryDraft, EntryIssue } from '../src/types.ts'
 
 const PUBLIC_DIR = fileURLToPath(new URL('./public', import.meta.url))
-const SOURCE_LABEL = 'packages/encyclopedia/src/data/authored-entries.json'
+const SOURCE_LABEL = 'data/encyclopedia/'
 const MAX_BODY_BYTES = 2 * 1024 * 1024
 
 const CONTENT_TYPES: Record<string, string> = {
@@ -20,20 +27,8 @@ const CONTENT_TYPES: Record<string, string> = {
 }
 
 export interface EditorServerOptions {
-  /** 测试或多工作区时替换词条 JSON 路径；默认写向百科包内的权威源文件。 */
-  entriesFile?: string
-}
-
-function readDrafts(file: string): readonly EntryDraft[] {
-  const parsed: unknown = JSON.parse(fs.readFileSync(file, 'utf8'))
-  if (!Array.isArray(parsed)) throw new Error('词条源文件必须是数组')
-  return parsed as readonly EntryDraft[]
-}
-
-function writeDrafts(file: string, drafts: readonly EntryDraft[]): void {
-  const temp = `${file}.tmp-${process.pid}`
-  fs.writeFileSync(temp, `${JSON.stringify(drafts, null, 2)}\n`, 'utf8')
-  fs.renameSync(temp, file)
+  /** 测试或多工作区时替换词条目录；默认使用仓库根 data/encyclopedia/。 */
+  entriesRoot?: string
 }
 
 function compile(drafts: readonly EntryDraft[]) {
@@ -70,8 +65,8 @@ function payload(
   }
 }
 
-function fullPayload(file: string) {
-  const drafts = readDrafts(file)
+function fullPayload(root: string) {
+  const drafts = readAuthoredEntries(root)
   const assets = listAllAssets()
   const compiled = compileEntries({ assets, drafts })
   const catalog = compileEntries({ assets, drafts: [] })
@@ -142,7 +137,7 @@ function serveStatic(req: http.IncomingMessage, res: http.ServerResponse, pathna
 }
 
 export function createEditorServer(options: EditorServerOptions = {}): http.Server {
-  const entriesFile = options.entriesFile ?? AUTHORED_ENTRIES_FILE
+  const entriesRoot = options.entriesRoot ?? AUTHORED_ENTRIES_ROOT
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://127.0.0.1')
@@ -152,7 +147,7 @@ export function createEditorServer(options: EditorServerOptions = {}): http.Serv
       if (serveStatic(req, res, pathname)) return
 
       if (req.method === 'GET' && pathname === '/api/data') {
-        sendJson(res, 200, fullPayload(entriesFile))
+        sendJson(res, 200, fullPayload(entriesRoot))
         return
       }
 
@@ -176,10 +171,11 @@ export function createEditorServer(options: EditorServerOptions = {}): http.Serv
           return
         }
         const draft = body.draft as unknown as EntryDraft
-        const drafts = [...readDrafts(entriesFile)]
-        const index = drafts.findIndex((item) => item.id === draft.id)
-        if (index === -1) drafts.push(draft)
-        else drafts[index] = draft
+        const files = readAuthoredEntryFiles(entriesRoot)
+        const existing = files.find((item) => item.draft.id === draft.id)
+        const drafts = files.map((item) => item.draft)
+        if (existing === undefined) drafts.push(draft)
+        else drafts[drafts.indexOf(existing.draft)] = draft
         const assets = listAllAssets()
         const result = compileEntries({ assets, drafts })
         const errors = errorsOf(result.issues)
@@ -191,20 +187,35 @@ export function createEditorServer(options: EditorServerOptions = {}): http.Serv
           })
           return
         }
-        writeDrafts(entriesFile, drafts)
-        sendJson(res, 200, { ok: true, ...fullPayload(entriesFile) })
+        let relativePath: string
+        try {
+          relativePath =
+            existing?.relativePath ??
+            resolveAuthoredEntryRelativePath(draft, (kind, key) =>
+              assets.some((asset) => asset.kind === kind && asset.key === key),
+            )
+        } catch (error) {
+          sendJson(res, 422, {
+            ok: false,
+            issues: result.issues,
+            error: error instanceof Error ? error.message : String(error),
+          })
+          return
+        }
+        writeAuthoredEntryFile(entriesRoot, relativePath, draft)
+        sendJson(res, 200, { ok: true, ...fullPayload(entriesRoot) })
         return
       }
 
       if (req.method === 'DELETE' && pathname === '/api/entry') {
         const id = url.searchParams.get('id') ?? ''
-        const drafts = [...readDrafts(entriesFile)]
-        const index = drafts.findIndex((item) => item.id === id)
-        if (index === -1) {
+        const files = readAuthoredEntryFiles(entriesRoot)
+        const target = files.find((item) => item.draft.id === id)
+        if (target === undefined) {
           sendJson(res, 404, { error: `未找到手工词条：${id}` })
           return
         }
-        drafts.splice(index, 1)
+        const drafts = files.filter((item) => item !== target).map((item) => item.draft)
         const assets = listAllAssets()
         const result = compileEntries({ assets, drafts })
         const errors = errorsOf(result.issues)
@@ -216,8 +227,8 @@ export function createEditorServer(options: EditorServerOptions = {}): http.Serv
           })
           return
         }
-        writeDrafts(entriesFile, drafts)
-        sendJson(res, 200, { ok: true, ...fullPayload(entriesFile) })
+        removeAuthoredEntryFile(entriesRoot, target.relativePath)
+        sendJson(res, 200, { ok: true, ...fullPayload(entriesRoot) })
         return
       }
 

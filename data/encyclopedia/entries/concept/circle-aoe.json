@@ -1,0 +1,26 @@
+{
+  "id": "concept:circle-aoe",
+  "title": "圆形范围攻击",
+  "aliases": [
+    "钢铁",
+    "圆形AoE"
+  ],
+  "body": [
+    [
+      {
+        "type": "text",
+        "text": "以施法者或指定点为中心、覆盖整个圆形的范围攻击。玩家需要离开圆形区域；它和中心安全的“月环”是相反的形状。"
+      }
+    ],
+    [
+      {
+        "type": "text",
+        "text": "相关概念："
+      },
+      {
+        "type": "ref",
+        "target": "concept:ring-aoe"
+      }
+    ]
+  ]
+}

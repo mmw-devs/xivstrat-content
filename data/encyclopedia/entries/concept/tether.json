@@ -1,0 +1,26 @@
+{
+  "id": "concept:tether",
+  "title": "连线",
+  "aliases": [
+    "拉线",
+    "连线机制"
+  ],
+  "body": [
+    [
+      {
+        "type": "text",
+        "text": "敌人与玩家之间、或玩家与玩家之间出现连线并触发相互关联效果的机制。处理方式可能是拉断、保持距离、相互靠近或按指定路线传递。"
+      }
+    ],
+    [
+      {
+        "type": "text",
+        "text": "相关概念："
+      },
+      {
+        "type": "ref",
+        "target": "concept:targeted-mechanic"
+      }
+    ]
+  ]
+}
