@@ -84,8 +84,8 @@
 
 1. 合入 `main` 后，由维护者在通过的提交上打 `v*` 标签（例如 `v0.2.0`）。
 2. `release.yml` 重新跑校验，生成 `packages/encyclopedia/dist/encyclopedia.json` 与 `release-manifest.json`（标签、词条数、文件 SHA-256），创建 GitHub 发布，并把这两份文件作为发布资产。
-3. 发布完成且配置了 `SITE_DISPATCH_TOKEN` 时，工作流向攻略站发送 `content-release` 事件；令牌未配置时会在日志里提醒，可到攻略站手动触发同步工作流。
-4. 攻略站的工作流按标签下载 `encyclopedia.json` 与清单，核对 SHA-256 后更新自己的版本锁定文件和数据快照，跑完攻略站校验再提交请求合入。攻略站不回写本仓库，也不再用「源码与生成物对比」检查百科数据。
+3. 发布完成且配置了 `SITE_DISPATCH_TOKEN` 时，工作流向攻略站发送 `content-release` 事件；令牌未配置时会在日志里提醒。`SITE_DISPATCH_TOKEN` 是本仓库的 Actions 密钥，内容是对 `xivstrat-site` 有 `Contents: Read and write` 权限的细粒度 PAT。
+4. 攻略站的工作流按标签下载 `encyclopedia.json` 与清单，核对 SHA-256 后更新自己的版本锁定文件和数据快照，跑完攻略站校验再提交请求合入。创建该 PR 还需要攻略站仓库配置 `SITE_SYNC_TOKEN`（对 `xivstrat-site` 有 `Contents: Read and write`、`Pull requests: Read and write` 的细粒度 PAT），否则可到攻略站用 `npm run sync:encyclopedia -- --tag <标签>` 在本地生成同样的改动并手动开 PR。攻略站不回写本仓库，也不再用「源码与生成物对比」检查百科数据。
 5. 修正已发布内容时不要移动或重写旧标签，重新提交改动并发布新标签；攻略站只升级到明确的固定版本。
 
 ## 8. 本地检查清单
