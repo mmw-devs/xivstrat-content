@@ -1,0 +1,16 @@
+{
+  "key": "214284",
+  "gameId": "214284",
+  "name": "高光时刻",
+  "description": "完成了舞步的收尾姿势，注意力过于集中在摆姿势，自身所受魔法伤害提高",
+  "icons": [
+    "buff/07/m5s/214284.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

@@ -43,9 +43,9 @@ function renderIssueList(issues: readonly CatalogIssue[]): string {
   const items = issues
     .map((issue) => {
       const label = issue.severity === 'error' ? '错误' : '提醒'
-      const target = anchorId(issue.kind, issue.id)
-      const targetText = `${ASSET_KIND_LABELS[issue.kind]} ${issue.id || '（无标识）'}`
-      const targetHtml = issue.id
+      const target = anchorId(issue.kind, issue.key)
+      const targetText = `${ASSET_KIND_LABELS[issue.kind]} ${issue.key || '（无标识）'}`
+      const targetHtml = issue.key
         ? `<a href="#${escapeHtml(target)}">${escapeHtml(targetText)}</a>`
         : `<span>${escapeHtml(targetText)}</span>`
       return `<li class="issue"><span class="badge ${issue.severity}">${label}</span>${targetHtml}<span>${escapeHtml(issue.message)}</span></li>`
@@ -66,7 +66,7 @@ function renderCoverage(): string {
   }
 
   const actual = Object.fromEntries(
-    ASSET_KINDS.map((kind) => [kind, rawRecordsByKind[kind].map((record) => record.id)]),
+    ASSET_KINDS.map((kind) => [kind, rawRecordsByKind[kind].map((record) => record.key)]),
   ) as unknown as Record<AssetKind, readonly string[]>
   const mismatches = compareCoverage(expected, actual)
   const rows = mismatches
@@ -90,7 +90,7 @@ function renderIcons(record: AssetRecord, baseUrl: string, kindLabel: string): s
   if (record.icons.length === 0) {
     return '<span class="muted">无图标</span>'
   }
-  const alt = `${kindLabel} ${record.name || record.id}`
+  const alt = `${kindLabel} ${record.name || record.key}`
   return record.icons
     .map((icon) => {
       const url = resolveAssetUrl(icon, baseUrl)
@@ -109,7 +109,7 @@ function renderRow(
   const description = record.description?.trim() ?? ''
   const notes = record.notes?.trim() ?? ''
   const variant = record.nameVariant?.trim() ?? ''
-  const searchText = [kind, kindLabel, record.id, name, description, notes, variant]
+  const searchText = [kind, kindLabel, record.key, record.gameId ?? '', name, description, notes, variant]
     .join(' ')
     .toLowerCase()
   const nameHtml = name === '' ? '<span class="muted">（空）</span>' : `<strong>${escapeHtml(name)}</strong>`
@@ -123,9 +123,9 @@ function renderRow(
   const notesHtml =
     notes === '' ? '' : `<p class="note">备注：${escapeHtml(notes)}</p>`
 
-  return `<tr id="${escapeHtml(anchorId(kind, record.id))}" data-search="${escapeHtml(searchText)}">
+  return `<tr id="${escapeHtml(anchorId(kind, record.key))}" data-search="${escapeHtml(searchText)}">
 <td><div class="icons">${renderIcons(record, baseUrl, kindLabel)}</div></td>
-<td><code>${escapeHtml(record.id)}</code></td>
+<td><code>${escapeHtml(record.key)}</code>${record.gameId ? `<br /><span class="muted">gameId ${escapeHtml(record.gameId)}</span>` : ''}</td>
 <td>${nameHtml}${variantHtml}</td>
 <td>${descriptionHtml}${notesHtml}</td>
 </tr>`

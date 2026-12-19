@@ -1,0 +1,16 @@
+{
+  "key": "214270",
+  "gameId": "214270",
+  "name": "土之残响",
+  "description": "体内残留着土属性的魔力。效果时间结束时对周围发动魔法",
+  "icons": [
+    "buff/07/m8s2/214270.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

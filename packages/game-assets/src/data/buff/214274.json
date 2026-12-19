@@ -1,0 +1,16 @@
+{
+  "key": "214274",
+  "gameId": "214274",
+  "name": "翅膀标记",
+  "description": "身体被画上了翅膀。效果时间结束时向正前方移动",
+  "icons": [
+    "buff/07/m6s/214274.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

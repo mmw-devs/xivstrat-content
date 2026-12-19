@@ -1,0 +1,16 @@
+{
+  "key": "214263",
+  "gameId": "214263",
+  "name": "荆棘生死战 IV",
+  "description": "身体被荆棘连接，体力严重流失",
+  "icons": [
+    "buff/07/m7s/214263.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

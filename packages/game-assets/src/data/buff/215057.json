@@ -1,0 +1,16 @@
+{
+  "key": "215057",
+  "gameId": "215057",
+  "name": "魔法受伤加重",
+  "description": "受到魔法攻击的伤害增加",
+  "icons": [
+    "buff/215057.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

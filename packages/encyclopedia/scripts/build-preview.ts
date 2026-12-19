@@ -70,7 +70,7 @@ export function renderEncyclopediaPage(): string {
       const rows = list
         .map((entry) => {
           const asset = entry.asset
-            ? `<div class="meta">素材：<code>${esc(entry.asset.kind)}:${esc(entry.asset.id)}</code></div>`
+            ? `<div class="meta">素材：<code>${esc(entry.asset.kind)}:${esc(entry.asset.key)}</code></div>`
             : ''
           const aliases = entry.aliases.length > 0
             ? `<div class="meta">别名：${entry.aliases.map((alias) => esc(alias)).join('、')}</div>`

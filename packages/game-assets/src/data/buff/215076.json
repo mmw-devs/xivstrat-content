@@ -1,0 +1,16 @@
+{
+  "key": "215076",
+  "gameId": "215076",
+  "name": "体力衰减",
+  "description": "体力最大值降低",
+  "icons": [
+    "buff/215076.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

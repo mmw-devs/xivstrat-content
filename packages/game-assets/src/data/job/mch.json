@@ -1,0 +1,14 @@
+{
+  "key": "mch",
+  "gameId": "MCH",
+  "name": "机工",
+  "icons": [
+    "pixi/job/MCH.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/JobIcon.astro"
+  }
+}

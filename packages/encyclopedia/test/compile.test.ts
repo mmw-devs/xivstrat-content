@@ -12,16 +12,21 @@ import {
 
 function makeAsset(input: {
   kind: Asset['kind']
-  id: string
+  key: string
+  gameId?: string
   name: string
   description?: string
 }): Asset {
   return {
     kind: input.kind,
-    id: input.id,
+    key: input.key,
+    ...(input.gameId === undefined ? {} : { gameId: input.gameId }),
     name: input.name,
     icons: ['icon.png'],
     icon: 'icon.png',
+    status: 'active',
+    iconStatus: 'ok',
+    source: { type: 'legacy', ref: 'test' },
     ...(input.description === undefined ? {} : { description: input.description }),
   }
 }
@@ -29,13 +34,14 @@ function makeAsset(input: {
 const assets: Asset[] = [
   makeAsset({
     kind: 'buff',
-    id: '215520',
+    key: '215520',
+    gameId: '215520',
     name: '伤害降低',
     description: '攻击所造成的伤害降低',
   }),
-  makeAsset({ kind: 'job', id: 'PLD', name: '骑士' }),
-  makeAsset({ kind: 'role', id: 'boss', name: '' }),
-  makeAsset({ kind: 'entity', id: '061712', name: '' }),
+  makeAsset({ kind: 'job', key: 'pld', gameId: 'PLD', name: '骑士' }),
+  makeAsset({ kind: 'role', key: 'boss', name: '' }),
+  makeAsset({ kind: 'entity', key: '061712', gameId: '061712', name: '' }),
 ]
 
 test('素材目录自动生成基础词条，跳过名称为空的素材', () => {
@@ -48,12 +54,12 @@ test('素材目录自动生成基础词条，跳过名称为空的素材', () =>
     id: 'buff:215520',
     title: '伤害降低',
     aliases: [],
-    asset: { kind: 'buff', id: '215520' },
+    asset: { kind: 'buff', key: '215520' },
     body: [[{ type: 'text', text: '攻击所造成的伤害降低' }]],
     origin: 'catalog',
   })
 
-  const job = entries.find((entry) => entry.id === 'job:PLD')
+  const job = entries.find((entry) => entry.id === 'job:pld')
   assert.equal(job?.title, '骑士')
   assert.deepEqual(job?.body, [])
   assert.equal(entries.some((entry) => entry.id === 'role:boss'), false)
@@ -98,7 +104,7 @@ test('手工词条可以补充已有词条、关联素材并引用其他词条',
   ])
 
   const entity = entries.find((entry) => entry.id === 'entity:061712')
-  assert.deepEqual(entity?.asset, { kind: 'entity', id: '061712' })
+  assert.deepEqual(entity?.asset, { kind: 'entity', key: '061712' })
   assert.equal(entity?.origin, 'authored')
 
   const index = createEntryIndex(entries)
@@ -141,13 +147,13 @@ test('缺少标题、未知素材或素材与标识不一致的草稿会被拒�
       {
         id: 'concept:unknown-asset',
         title: '未知素材',
-        asset: { kind: 'buff', id: '999' },
+        asset: { kind: 'buff', key: '999' },
         body: [paragraph(text('说明'))],
       },
       {
         id: 'buff:215520',
         title: '错配素材',
-        asset: { kind: 'job', id: 'PLD' },
+        asset: { kind: 'job', key: 'pld' },
         body: [paragraph(text('说明'))],
       },
     ],

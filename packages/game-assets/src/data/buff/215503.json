@@ -1,0 +1,16 @@
+{
+  "key": "215503",
+  "gameId": "215503",
+  "name": "死亡宣告",
+  "description": "倒计时为0时会陷入无法战斗状态",
+  "icons": [
+    "buff/215503.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

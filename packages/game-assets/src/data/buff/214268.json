@@ -1,0 +1,16 @@
+{
+  "key": "214268",
+  "gameId": "214268",
+  "name": "大地的束缚",
+  "description": "身体被魔咒束缚在地面上，无法跳跃",
+  "icons": [
+    "buff/07/m8s2/214268.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

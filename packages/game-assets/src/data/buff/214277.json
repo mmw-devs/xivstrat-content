@@ -1,0 +1,16 @@
+{
+  "key": "214277",
+  "gameId": "214277",
+  "name": "黏黏慕斯怪",
+  "description": "身体被粘性物质包裹，无法移动。效果时间结束时发生爆炸",
+  "icons": [
+    "buff/07/m6s/214277.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

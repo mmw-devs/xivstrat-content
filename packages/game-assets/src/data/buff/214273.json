@@ -1,0 +1,16 @@
+{
+  "key": "214273",
+  "gameId": "214273",
+  "name": "中暑",
+  "description": "身处酷暑环境，体力逐渐流失",
+  "icons": [
+    "buff/07/m6s/214273.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

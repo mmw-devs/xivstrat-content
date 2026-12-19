@@ -1,0 +1,14 @@
+{
+  "key": "whm",
+  "gameId": "WHM",
+  "name": "白魔",
+  "icons": [
+    "pixi/job/WHM.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/JobIcon.astro"
+  }
+}

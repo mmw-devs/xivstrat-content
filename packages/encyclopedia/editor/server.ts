@@ -61,7 +61,7 @@ function payload(
     catalogEntries,
     assets: assets.map((asset) => ({
       kind: asset.kind,
-      id: asset.id,
+      key: asset.key,
       name: asset.name,
       description: asset.description ?? '',
     })),

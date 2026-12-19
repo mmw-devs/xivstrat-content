@@ -13,8 +13,8 @@ function normalizeText(value: unknown): string {
   return typeof value === 'string' ? value.trim() : ''
 }
 
-function assetKey(asset: Pick<Asset, 'kind' | 'id'>): string {
-  return assetEntryId(asset.kind, asset.id)
+function assetKey(asset: Pick<Asset, 'kind' | 'key'>): string {
+  return assetEntryId(asset.kind, asset.key)
 }
 
 function bodyFromDescription(description: string | undefined): readonly Paragraph[] {
@@ -278,11 +278,11 @@ export function compileEntries({ assets, drafts = [] }: CompileInput): CompileRe
   const assetByEntryId = new Map<string, Asset>()
 
   for (const asset of assets) {
-    assetByEntryId.set(assetEntryId(asset.kind, asset.id), asset)
+    assetByEntryId.set(assetEntryId(asset.kind, asset.key), asset)
   }
 
   for (const asset of assets) {
-    const id = assetEntryId(asset.kind, asset.id)
+    const id = assetEntryId(asset.kind, asset.key)
     const title = normalizeText(asset.name)
     if (title === '') continue
     entriesById.set(
@@ -291,7 +291,7 @@ export function compileEntries({ assets, drafts = [] }: CompileInput): CompileRe
         id,
         title,
         aliases: [],
-        asset: { kind: asset.kind, id: asset.id },
+        asset: { kind: asset.kind, key: asset.key },
         body: bodyFromDescription(asset.description),
         origin: 'catalog',
       }),
@@ -333,7 +333,7 @@ export function compileEntries({ assets, drafts = [] }: CompileInput): CompileRe
         })
         continue
       }
-      const linkedKey = assetEntryId(draft.asset.kind, draft.asset.id)
+      const linkedKey = assetEntryId(draft.asset.kind, draft.asset.key)
       const linkedAsset = assetByEntryId.get(linkedKey)
       if (!linkedAsset) {
         issues.push({
@@ -347,7 +347,7 @@ export function compileEntries({ assets, drafts = [] }: CompileInput): CompileRe
       }
       if (
         matchedAsset &&
-        (matchedAsset.kind !== linkedAsset.kind || matchedAsset.id !== linkedAsset.id)
+        (matchedAsset.kind !== linkedAsset.kind || matchedAsset.key !== linkedAsset.key)
       ) {
         issues.push({
           severity: 'error',
@@ -391,7 +391,7 @@ export function compileEntries({ assets, drafts = [] }: CompileInput): CompileRe
         id,
         title,
         aliases,
-        ...(asset ? { asset: { kind: asset.kind, id: asset.id } } : {}),
+        ...(asset ? { asset: { kind: asset.kind, key: asset.key } } : {}),
         body,
         origin: 'authored',
       }),

@@ -1,0 +1,16 @@
+{
+  "key": "214280",
+  "gameId": "214280",
+  "name": "蹦迪",
+  "description": "收到了邀请，不跳舞就浑身难受，效果时间结束时身体会擅自摆起舞姿，此时未在聚光灯下则会发生事故",
+  "icons": [
+    "buff/07/m5s/214280.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

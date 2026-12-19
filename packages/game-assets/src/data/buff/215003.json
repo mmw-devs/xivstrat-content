@@ -1,0 +1,16 @@
+{
+  "key": "215003",
+  "gameId": "215003",
+  "name": "止步",
+  "description": "无法自由移动",
+  "icons": [
+    "buff/215003.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

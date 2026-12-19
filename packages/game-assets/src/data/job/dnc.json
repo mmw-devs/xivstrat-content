@@ -1,0 +1,14 @@
+{
+  "key": "dnc",
+  "gameId": "DNC",
+  "name": "舞者",
+  "icons": [
+    "pixi/job/DNC.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/JobIcon.astro"
+  }
+}

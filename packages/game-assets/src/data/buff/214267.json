@@ -1,0 +1,16 @@
+{
+  "key": "214267",
+  "gameId": "214267",
+  "name": "风之咒痕",
+  "description": "受到了风属性的诅咒，效果时间结束时陷入无法战斗状态。该状态在接触风以太块时解除",
+  "icons": [
+    "buff/07/m8s1/214267.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

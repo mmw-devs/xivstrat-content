@@ -1,0 +1,13 @@
+{
+  "key": "ranged",
+  "name": "远敏",
+  "icons": [
+    "pixi/role/ranged.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+  }
+}

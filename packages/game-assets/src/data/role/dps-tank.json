@@ -1,0 +1,14 @@
+{
+  "key": "dps-tank",
+  "name": "D/T",
+  "icons": [
+    "pixi/role/dps.png",
+    "pixi/role/tank.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+  }
+}

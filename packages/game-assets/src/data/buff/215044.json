@@ -1,0 +1,16 @@
+{
+  "key": "215044",
+  "gameId": "215044",
+  "name": "击倒",
+  "description": "被击倒在地，无法移动或发动技能",
+  "icons": [
+    "buff/215044.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

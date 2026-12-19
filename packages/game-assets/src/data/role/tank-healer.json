@@ -1,0 +1,14 @@
+{
+  "key": "tank-healer",
+  "name": "T/H",
+  "icons": [
+    "pixi/role/tank.png",
+    "pixi/role/healer.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+  }
+}

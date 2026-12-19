@@ -1,0 +1,16 @@
+{
+  "key": "214262",
+  "gameId": "214262",
+  "name": "荆棘生死战 III",
+  "description": "身体被荆棘连接，体力加剧流失",
+  "icons": [
+    "buff/07/m7s/214262.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

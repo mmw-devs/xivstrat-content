@@ -1,0 +1,16 @@
+{
+  "key": "214286",
+  "gameId": "214286",
+  "name": "伴舞波动耐性降低",
+  "description": "对抗伴舞波动的耐性有显著降低",
+  "icons": [
+    "buff/07/m5s/214286.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

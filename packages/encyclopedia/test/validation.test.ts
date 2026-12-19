@@ -74,10 +74,14 @@ test('validateEntries 直接检查重复标识、空标题和未知素材', () =
   const assets: Asset[] = [
     {
       kind: 'buff',
-      id: '215520',
+      key: '215520',
+      gameId: '215520',
       name: '伤害降低',
       icons: ['icon.png'],
       icon: 'icon.png',
+      status: 'active',
+      iconStatus: 'ok',
+      source: { type: 'legacy', ref: 'test' },
     },
   ]
   const entries: Entry[] = [
@@ -86,7 +90,7 @@ test('validateEntries 直接检查重复标识、空标题和未知素材', () =
     makeEntry('', [paragraph(text('空标识'))], { title: '无名' }),
     makeEntry('empty-title', [paragraph(text('空标题'))], { title: '' }),
     makeEntry('unknown-asset', [paragraph(text('说明'))], {
-      asset: { kind: 'buff', id: '999' },
+      asset: { kind: 'buff', key: '999' },
     }),
   ]
   const issues = validateEntries(entries, assets)

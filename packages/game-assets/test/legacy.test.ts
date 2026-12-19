@@ -25,7 +25,7 @@ test('旧项目覆盖核对：当前目录覆盖旧项目出现的全部标识',
   assert.equal(expected.entity.length, 2)
 
   const actual = Object.fromEntries(
-    ASSET_KINDS.map((kind) => [kind, rawRecordsByKind[kind].map((record) => record.id)]),
+    ASSET_KINDS.map((kind) => [kind, rawRecordsByKind[kind].map((record) => record.key)]),
   ) as unknown as Record<AssetKind, readonly string[]>
 
   const mismatches = compareCoverage(expected, actual)

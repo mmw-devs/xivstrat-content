@@ -1,0 +1,14 @@
+{
+  "key": "31399",
+  "gameId": "31399",
+  "name": "极限技",
+  "icons": [
+    "action/31399.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/action/LimitBreak.astro"
+  }
+}

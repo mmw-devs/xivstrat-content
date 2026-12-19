@@ -1,0 +1,14 @@
+{
+  "key": "rpr",
+  "gameId": "RPR",
+  "name": "钐镰",
+  "icons": [
+    "pixi/job/RPR.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/JobIcon.astro"
+  }
+}

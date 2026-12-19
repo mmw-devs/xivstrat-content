@@ -1,0 +1,13 @@
+{
+  "key": "enemy-level1",
+  "name": "",
+  "icons": [
+    "pixi/enemy/061707.png"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+  }
+}

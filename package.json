@@ -13,6 +13,8 @@
   "scripts": {
     "typecheck": "tsc -p packages/game-assets/tsconfig.json --noEmit && tsc -p packages/encyclopedia/tsconfig.json --noEmit",
     "test:game-assets": "node --import tsx packages/game-assets/scripts/check.ts && node --import tsx --test packages/game-assets/test/*.test.ts",
+    "assets:check": "node --import tsx packages/game-assets/scripts/check.ts",
+    "assets:new": "node --import tsx packages/game-assets/scripts/new-asset.ts",
     "test:encyclopedia": "node --import tsx packages/encyclopedia/scripts/check.ts && node --import tsx --test packages/encyclopedia/test/*.test.ts",
     "check": "npm run typecheck && npm run test:game-assets && npm run test:encyclopedia",
     "check:icons": "node --import tsx packages/game-assets/scripts/check.ts --online",

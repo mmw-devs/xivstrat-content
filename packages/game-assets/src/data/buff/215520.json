@@ -1,0 +1,16 @@
+{
+  "key": "215520",
+  "gameId": "215520",
+  "name": "伤害降低",
+  "description": "攻击所造成的伤害降低",
+  "icons": [
+    "buff/215520.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "key": "214260",
+  "gameId": "214260",
+  "name": "荆棘生死战 I",
+  "description": "身体被荆棘连接，体力逐渐流失",
+  "icons": [
+    "buff/07/m7s/214260.webp"
+  ],
+  "nameVariant": "yellow",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}

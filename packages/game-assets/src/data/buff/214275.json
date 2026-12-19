@@ -1,0 +1,16 @@
+{
+  "key": "214275",
+  "gameId": "214275",
+  "name": "暖色调",
+  "description": "受到暖色爆弹怪的影响，体内的属性以太发生了偏移。再次受到同种攻击时伤害大幅提高",
+  "icons": [
+    "buff/07/m6s/214275.webp"
+  ],
+  "nameVariant": "orange",
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "旧项目 src/components/buff 与副本 _components 目录"
+  }
+}
