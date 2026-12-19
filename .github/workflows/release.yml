@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
@@ -32,18 +33,35 @@ jobs:
       - name: Verify
         run: npm run check
 
+      - name: Verify release snapshot and tag version
+        run: npm run check:releases -- --release --tag "$GITHUB_REF_NAME"
+
+      - name: Refuse to overwrite a published npm version
+        run: |
+          VERSION=$(node -p "require('./packages/game-assets/package.json').version")
+          if npm view "@mmw-devs/xivstrat-reference@$VERSION" version >/dev/null 2>&1; then
+            echo "::error::@mmw-devs/xivstrat-reference@$VERSION 已发布，禁止覆盖；请提升版本号后重新发布"
+            exit 1
+          fi
+
       - name: Build release artifacts
-        run: npm run build:encyclopedia && npm run check:generated && npm run release:manifest
+        run: npm run build:reference && npm run build:encyclopedia && npm run check:generated && npm run release:manifest
+
+      - name: Publish @mmw-devs/xivstrat-reference to npm
+        run: npm publish --workspace packages/game-assets --access public --provenance
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          VERSION="${GITHUB_REF_NAME#v}"
           gh release create "$GITHUB_REF_NAME" \
+            packages/game-assets/dist/registry.json \
+            "releases/v${VERSION}/migration.json" \
             packages/encyclopedia/dist/encyclopedia.json \
             release-manifest.json \
             --title "$GITHUB_REF_NAME" \
-            --notes "百科数据产物：encyclopedia.json（清单见 release-manifest.json）。"
+            --notes "发布产物：素材目录快照 registry.json、当前版本迁移清单 migration.json、百科数据 encyclopedia.json（校验与版本清单见 release-manifest.json）。"
 
       - name: Notify site repository
         env:

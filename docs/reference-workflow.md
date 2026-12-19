@@ -2,7 +2,7 @@
 
 这份规范管理 XivStrat 资料仓库（`xivstrat-reference`）里的两类源资料：**游戏素材目录**（数据在 `data/game-assets/`，工具在 `packages/game-assets/`，记录游戏对象和站点图片素材的名称、图标、说明与来源）和**百科词条**（人工词条在 `data/encyclopedia/`，工具在 `packages/encyclopedia/`，把素材目录编译成百科基础词条并保存人工撰写的补充与独立概念）。
 
-一次改动从贡献者开分支开始，经提交请求（Pull Request）和自动化校验（`verify`），由评审人确认后合入 `main`。发布时，本仓库把百科源编译成 `encyclopedia.json` 并打出版本标签；**攻略站**（`xivstrat-site`）按固定版本消费发布产物，只保留页面、站点目录和攻略正文。下面说的「素材」「词条」「发布产物」都指这几样东西。
+一次改动从贡献者开分支开始，经提交请求（Pull Request）和自动化校验（`verify`），由评审人确认后合入 `main`。发布时，本仓库把素材目录以 npm 包 `@mmw-devs/xivstrat-reference` 发布，把百科源编译成 `encyclopedia.json`，并生成素材目录快照、当前版本迁移清单和版本清单 `release-manifest.json`；**攻略站**（`xivstrat-site`）按固定版本消费百科发布产物，只保留页面、站点目录和攻略正文。下面说的「素材」「词条」「发布产物」「迁移清单」都指这几样东西：迁移清单是 `releases/v<版本>/migration.json`，记录上一版到当前版之间素材引用（`类别:内容键`）如何改写或需要人工处理。
 
 ## 1. 资料放在哪里
 
@@ -34,13 +34,14 @@
 | `name` | 必填，可为空串 | 少数旧选择器图标刻意不显示名称；不为通过校验编造名称 |
 | `icons` | 必填，至少一项 | 新条目只写相对路径 `<kind>/<key>.webp`；不要新写完整 URL 或 `pixi/...` 旧格式 |
 | `iconStatus` | 必填 | `ok` 或 `placeholder`；占位图明确声明，不能靠备注推断 |
-| `status` | 必填 | `active` 参与列表、预览与百科基础词条；`retired` 仅用于历史查询 |
+| `status` | 必填 | `active` 参与列表、预览与百科基础词条；`retired` 仅用于历史查询；删除或替换旧内容键前要先准备迁移条目 |
+| 图标版本化 | 发布后不可复用旧路径 | 已发布素材保持内容键时图标路径不变；确需换图用 `<kind>/<key>@<八位十六进制哈希>.webp` 并把旧路径保留在 `icons` 中，旧路径不得再给别的条目使用 |
 | `source` | 必填 | `{ type, ref, patch? }`，`type` 取 `game-data` / `patch-note` / `manual` / `legacy`，`ref` 要能让人复核 |
 | `description` / `notes` | 可选 | 说明与遗留备注；退役条目若没有 `replacedBy`，应在 `notes` 说明原因 |
 | `replacedBy` | 可选 | 退役后的替代条目，格式 `类别:内容键` |
 | `nameVariant` | 可选 | 旧组件给名称用的配色变体，只为兼容保留 |
 
-图标文件本身不在本仓库，放在图片站点；完整 URL 和 `pixi/...` 旧路径只存在于 `legacy-icon-allowlist.json` 允许名单中，新增条目不得添加名单项。需要检查外链时单独跑 `npm run check:icons`，它是人工抽查，不是合入的必过项。
+图标文件本身不在本仓库，放在图片站点；完整 URL 和 `pixi/...` 旧路径只存在于 `legacy-icon-allowlist.json` 允许名单中，新增条目不得添加名单项。需要检查外链时单独跑 `npm run check:icons`，它是人工抽查，不是合入的必过项。当前 99 条素材的图标路径作为首个发布快照 `releases/v0.3.0/registry.json` 的基线固定下来；从该版本起，已发布图标路径被其他条目复用、已有条目换图后旧路径被移出 `icons`、或换图仍使用未版本化路径，都会被 `npm run check:releases` 拦住。图片站点上的旧图标文件也必须保留，不能原地覆盖。
 
 ## 3. 新增或修改一条素材
 
@@ -54,7 +55,7 @@
 
    工具会在 `data/game-assets/<kind>/<key>.json` 创建骨架，默认图标为 `<kind>/<key>.webp`。随后按实际资料补全字段；来源来自补丁说明时用 `--source-type=patch-note --patch=<版本>`。
 3. 修改已有条目时只改相关字段，保持 JSON 缩进与字段顺序，不要顺带重排其他文件。
-4. 游戏版本更新导致旧素材被替换时，把旧条目的 `status` 改为 `retired`，填写 `replacedBy` 或 `notes`；不要直接删除，历史查询仍要能返回它。
+4. 游戏版本更新导致旧素材被替换、改名、退役或删除时，允许从当前目录删除旧内容键，但所有消失或改名的旧引用必须在当前版本迁移清单 `releases/v<版本>/migration.json` 里有对应条目（见第 7 节）；能自动生成的条目由 `npm run release:prepare` 生成，拆分、退役以及同键名称或 `gameId` 变化需要人工补写说明。历史版本仍可通过 `releases/` 里的旧快照与迁移链回溯。
 5. 内容依据（游戏内截图、补丁页、数据表、社区资料）写进提交请求的「来源与依据」。找不到依据的临时内容先标 `status: retired` 或不要合入，评审人决定。
 6. 一次改动控制在评审人能一次看完的规模；大批量机械改动在描述里给出生成或核对方式。
 
@@ -79,17 +80,28 @@
 
 - `.github/CODEOWNERS` 把两个包都交给 `@mmw-devs/review-team` 请求评审；目前没有细分领域团队，评审人按改动范围分工，素材与词条的提交请求由不同评审人确认。以后有素材组或百科组时，替换 CODEOWNERS 的路径归属即可。
 - PR 模板在 `.github/PULL_REQUEST_TEMPLATE/`：`game-assets.md` 用于素材改动，`encyclopedia.md` 用于词条改动，根目录默认模板用于工具与规则改动。
-- `verify` 工作流执行类型检查、`game-assets` 与 `encyclopedia` 的检查和测试，再重新生成百科数据并确认结果可复现。外部图标检查不放进必过步骤。
+- `verify` 工作流执行类型检查、`game-assets` 与 `encyclopedia` 的检查和测试、发布快照与迁移链校验，再重新生成百科数据并确认结果可复现。外部图标检查不放进必过步骤。
+- 迁移清单无法自动生成的条目（拆分、退役、名称或 `gameId` 等语义变化）必须在 `releases/v<版本>/migration.json` 写明目标或原因；未补说明时 `check:releases` 失败，消费方迁移时无法自动判断的引用会保持原样并得到可读问题。
 - 评审人重点看：内容键是否稳定且不与同类别冲突、`gameId` 是否只给游戏提取的素材且是字符串、来源是否可复核、是否混入生成物或无关改动、是否补了测试、有没有把未核实结论写进正文。
 - 旧项目覆盖核对只报告，不阻断，也不要求新目录机械对齐旧文件；旧名称与旧标识只作为迁移线索。
 
 ## 7. 发布与同步到攻略站
 
-1. 合入 `main` 后，由维护者在通过的提交上打 `v*` 标签（例如 `v0.2.0`）。
-2. `release.yml` 重新跑校验，生成 `packages/encyclopedia/dist/encyclopedia.json` 与 `release-manifest.json`（标签、词条数、文件 SHA-256），创建 GitHub 发布，并把这两份文件作为发布资产。
-3. 发布完成且配置了 `SITE_DISPATCH_TOKEN` 时，工作流向攻略站发送 `reference-release` 事件；令牌未配置时会在日志里提醒。`SITE_DISPATCH_TOKEN` 是本仓库的 Actions 密钥，内容是对 `xivstrat-site` 有 `Contents: Read and write` 权限的细粒度 PAT。
-4. 攻略站的工作流按标签下载 `encyclopedia.json` 与清单，核对 SHA-256 后更新自己的版本锁定文件和数据快照，跑完攻略站校验再提交请求合入。创建该 PR 还需要攻略站仓库配置 `SITE_SYNC_TOKEN`（对 `xivstrat-site` 有 `Contents: Read and write`、`Pull requests: Read and write` 的细粒度 PAT），否则可到攻略站用 `npm run sync:encyclopedia -- --tag <标签>` 在本地生成同样的改动并手动开 PR。攻略站不回写本仓库，也不再用「源码与生成物对比」检查百科数据。
-5. 修正已发布内容时不要移动或重写旧标签，重新提交改动并发布新标签；攻略站只升级到明确的固定版本。
+1. 素材目录或工具准备发布新版本时，先在提交请求里提升 `packages/game-assets/package.json` 的版本号，并在仓库根目录运行：
+
+   ```bash
+   npm run release:prepare      # 对比上一版快照，生成 releases/v<版本>/registry.json、migration.json，更新 releases/index.json
+   npm run check:releases       # 校验快照哈希、版本链、迁移条目与图标不可变规则
+   ```
+
+   `release:prepare` 自动生成能从数据判断的迁移条目：同类别同 `gameId` 唯一匹配的改名（`rename`）、`replacedBy` 替换（`replace`）、多个旧引用指向同一新引用的合并（`merge`）。拆分成多个目标（`split`）、退役（`retire`）以及同键名称或 `gameId` 变化（`semantic-change`）不能自动判断，脚本会报错或生成待补条目，需要人工编辑 `releases/manual/v<版本>.json`（结构为 `{"entries":[...]}`，字段与迁移清单条目一致）补好目标与说明后重新运行 `release:prepare`。上一版快照和迁移清单一经发布不再修改；`releases/` 与新版本数据在同一提交请求里评审合入。
+2. 合入 `main` 后，由维护者在通过的提交上打与包版本一致的 `v*` 标签（例如包版本 `0.3.0` 对应 `v0.3.0`）。`release.yml` 会重新跑 `npm run check` 和 `npm run check:releases -- --release --tag "$GITHUB_REF_NAME"`，确认标签与版本一致、当前数据与最新快照一致、已发布版本的文件没有被改动，并用 `npm view` 拒绝覆盖已发布的 npm 版本。
+3. `release.yml` 构建 `packages/game-assets/dist/`、`encyclopedia.json` 与 `release-manifest.json`，执行 `npm publish --workspace packages/game-assets --access public --provenance` 发布 `@mmw-devs/xivstrat-reference`。npm 包默认入口是浏览器安全的 `dist/public.js`（数据与迁移清单在构建期内联，不依赖 Node 内置模块），另导出 `registry.json`、`migrations.json` 与 Node 维护入口 `./source`。
+4. npm 发布需要 npm Trusted Publishing（OIDC）：工作流已配置 `id-token: write`，还需在 npmjs 的 `@mmw-devs/xivstrat-reference` 包设置中配置 GitHub Actions 可信发布者（仓库 `mmw-devs/xivstrat-reference`、工作流 `release.yml`）。不配置长期 `NPM_TOKEN`；未配置可信发布者时发布步骤会失败。npm 版本发布后不可覆盖，修正内容必须提升版本号后重新打标签发布。
+5. 随后创建 GitHub 发布，资产为 `registry.json`（当前版本素材目录快照）、`migration.json`（当前版本迁移清单）、`encyclopedia.json`（百科数据）与 `release-manifest.json`（标签、词条数、素材快照与迁移清单的 SHA-256 及计数）。`release-manifest.json` 同时保留历史字段 `formatVersion`、`entries`、`encyclopedia`，并在 `reference` 下记录素材包版本、快照与迁移清单元数据。
+6. 发布完成且配置了 `SITE_DISPATCH_TOKEN` 时，工作流向攻略站发送 `reference-release` 事件；令牌未配置时会在日志里提醒。`SITE_DISPATCH_TOKEN` 是本仓库的 Actions 密钥，内容是对 `xivstrat-site` 有 `Contents: Read and write` 权限的细粒度 PAT。
+7. 攻略站的工作流按标签下载 `encyclopedia.json` 与清单，核对 SHA-256 后更新自己的版本锁定文件和数据快照，跑完攻略站校验再提交请求合入。创建该 PR 还需要攻略站仓库配置 `SITE_SYNC_TOKEN`（对 `xivstrat-site` 有 `Contents: Read and write`、`Pull requests: Read and write` 的细粒度 PAT），否则可到攻略站用 `npm run sync:encyclopedia -- --tag <标签>` 在本地生成同样的改动并手动开 PR。攻略站不回写本仓库，也不再用「源码与生成物对比」检查百科数据。
+8. 修正已发布内容时不要移动或重写旧标签或旧快照，重新提交改动并发布新版本标签；攻略站只升级到明确的固定版本。消费者升级素材引用时可用 `migrateRefs` / `migrateJson` 从原数据版本迁移到当前版本，无法自动判断的引用会保持原样并附带问题说明，需要人工处理。
 
 ## 8. 本地检查清单
 
@@ -97,10 +109,12 @@
 npm ci
 npm run check
 npm run check:schemas
+npm run build:reference
 npm run build:encyclopedia
 npm run check:generated
+npm run check:releases
 npm run preview:assets
 npm run preview:encyclopedia
 ```
 
-在线图标检查（可选）：`npm run check:icons`。单条素材自检：`npm run assets:check`。
+在线图标检查（可选）：`npm run check:icons`。单条素材自检：`npm run assets:check`。需要准备新版本发布快照时运行 `npm run release:prepare`，再运行 `npm run check:releases`。

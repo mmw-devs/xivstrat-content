@@ -11,12 +11,12 @@
     "packages/*"
   ],
   "scripts": {
-    "typecheck": "tsc -p packages/game-assets/tsconfig.json --noEmit && tsc -p packages/encyclopedia/tsconfig.json --noEmit",
-    "test:game-assets": "node --import tsx packages/game-assets/scripts/check.ts && node --import tsx --test packages/game-assets/test/*.test.ts",
+    "typecheck": "npm run build:reference && tsc -p packages/game-assets/tsconfig.json --noEmit && tsc -p packages/encyclopedia/tsconfig.json --noEmit",
+    "test:game-assets": "npm run build:reference && node --import tsx packages/game-assets/scripts/check.ts && node --import tsx --test packages/game-assets/test/*.test.ts",
     "assets:check": "node --import tsx packages/game-assets/scripts/check.ts",
     "assets:new": "node --import tsx packages/game-assets/scripts/new-asset.ts",
     "test:encyclopedia": "node --import tsx packages/encyclopedia/scripts/check.ts && node --import tsx --test packages/encyclopedia/test/*.test.ts",
-    "check": "npm run check:schemas && npm run typecheck && npm run test:game-assets && npm run test:encyclopedia",
+    "check": "npm run check:schemas && npm run typecheck && npm run test:game-assets && npm run test:encyclopedia && npm run check:releases",
     "check:icons": "node --import tsx packages/game-assets/scripts/check.ts --online",
     "build:encyclopedia": "node --import tsx packages/encyclopedia/scripts/build-data.ts",
     "check:generated": "node --import tsx packages/encyclopedia/scripts/build-data.ts --check",
@@ -24,7 +24,10 @@
     "preview:assets": "node --import tsx packages/game-assets/scripts/build-preview.ts",
     "preview:encyclopedia": "node --import tsx packages/encyclopedia/scripts/build-preview.ts",
     "encyclopedia:editor": "node --import tsx packages/encyclopedia/editor/server.ts",
-    "check:schemas": "node --import tsx scripts/check-schemas.ts"
+    "check:schemas": "node --import tsx scripts/check-schemas.ts",
+    "build:reference": "node --import tsx packages/game-assets/scripts/build-package.ts",
+    "release:prepare": "node --import tsx scripts/prepare-release.ts",
+    "check:releases": "node --import tsx scripts/check-releases.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
