@@ -41,4 +41,5 @@ export const rawRecordsByKind: Record<AssetKind, readonly AssetRecord[]> = Objec
   buff: readKind('buff'),
   action: readKind('action'),
   entity: readKind('entity'),
+  indicator: readKind('indicator'),
 }) as Record<AssetKind, readonly AssetRecord[]>

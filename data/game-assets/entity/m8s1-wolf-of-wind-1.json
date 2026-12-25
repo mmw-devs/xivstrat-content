@@ -1,0 +1,13 @@
+{
+  "key": "m8s1-wolf-of-wind-1",
+  "name": "风狼首",
+  "icons": [
+    "entity/m8s1-wolf-of-wind-1.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m8s1/entity_icons/wolf_of_wind_1.webp"
+  }
+}

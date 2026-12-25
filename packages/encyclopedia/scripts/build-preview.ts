@@ -61,7 +61,8 @@ export function renderEncyclopediaPage(): string {
     { prefix: 'job:', title: '职业与职能' },
     { prefix: 'role:', title: '角色选择器' },
     { prefix: 'action:', title: '技能' },
-    { prefix: 'entity:', title: '敌人' },
+    { prefix: 'entity:', title: '战斗实体' },
+    { prefix: 'indicator:', title: '战斗标记' },
   ]
   const grouped = categories
     .map((category) => {

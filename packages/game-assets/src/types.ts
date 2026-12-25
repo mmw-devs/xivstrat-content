@@ -1,4 +1,4 @@
-export type AssetKind = 'role' | 'job' | 'buff' | 'action' | 'entity'
+export type AssetKind = 'role' | 'job' | 'buff' | 'action' | 'entity' | 'indicator'
 
 export const ASSET_STATUSES = ['active', 'retired'] as const
 export type AssetStatus = (typeof ASSET_STATUSES)[number]

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "currentVersion": "0.3.0",
+  "currentVersion": "0.4.0",
   "versions": [
     {
       "version": "0.3.0",
@@ -9,6 +9,14 @@
       "migration": "releases/v0.3.0/migration.json",
       "registrySha256": "4481cba56bacf2a7d375a5370baae0716cff785bc030fab6a5deea5ca2d89e0f",
       "migrationSha256": "623643b9443ec678af68a9a21d779f56fde07789f7428f6733ac5c9b097dcce1"
+    },
+    {
+      "version": "0.4.0",
+      "tag": "v0.4.0",
+      "registry": "releases/v0.4.0/registry.json",
+      "migration": "releases/v0.4.0/migration.json",
+      "registrySha256": "2dc07d5f1f58ecef38d06a20f05732fa4e7729d45771a86eb8b04f3eac19c6b5",
+      "migrationSha256": "87abeab8c6accc97f279b298277932535e9eea9a5f5b0b42368a1a143337a6d8"
     }
   ]
 }

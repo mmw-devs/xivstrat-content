@@ -1,0 +1,13 @@
+{
+  "key": "damage-type-magical",
+  "name": "魔法伤害",
+  "icons": [
+    "indicator/damage-type-magical.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · damage_type/magical.webp"
+  }
+}

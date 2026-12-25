@@ -48,6 +48,7 @@ const NAME_REQUIRED: Record<AssetKind, boolean> = {
   buff: true,
   action: true,
   entity: false,
+  indicator: true,
 }
 
 const DESCRIPTION_REQUIRED: Record<AssetKind, boolean> = {
@@ -56,6 +57,7 @@ const DESCRIPTION_REQUIRED: Record<AssetKind, boolean> = {
   buff: true,
   action: false,
   entity: false,
+  indicator: false,
 }
 
 /** 少数条目在旧项目里就不显示名称，保持空名称并列为提醒而不是错误。 */
@@ -65,6 +67,7 @@ const ALLOWED_EMPTY_NAMES: Record<AssetKind, ReadonlySet<string>> = {
   buff: new Set(),
   action: new Set(),
   entity: new Set(),
+  indicator: new Set(),
 }
 
 const ALLOWLIST_FILE = fileURLToPath(new URL('../../../rules/legacy-icon-allowlist.json', import.meta.url))

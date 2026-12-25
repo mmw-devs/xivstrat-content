@@ -1,0 +1,13 @@
+{
+  "key": "m6s-paint-mark-bomb",
+  "name": "M6S 绘画标记 · 爆弹",
+  "icons": [
+    "indicator/m6s-paint-mark-bomb.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/bomb@3x.webp"
+  }
+}

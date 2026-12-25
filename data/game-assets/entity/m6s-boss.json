@@ -1,0 +1,13 @@
+{
+  "key": "m6s-boss",
+  "name": "M6S首领",
+  "icons": [
+    "entity/m6s-boss.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/boss.webp"
+  }
+}

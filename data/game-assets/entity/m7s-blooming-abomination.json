@@ -1,0 +1,13 @@
+{
+  "key": "m7s-blooming-abomination",
+  "name": "恨心花芽",
+  "icons": [
+    "entity/m7s-blooming-abomination.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m7s/entity_icons/blooming_abomination.webp"
+  }
+}

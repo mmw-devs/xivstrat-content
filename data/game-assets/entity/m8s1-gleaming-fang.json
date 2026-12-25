@@ -1,0 +1,13 @@
+{
+  "key": "m8s1-gleaming-fang",
+  "name": "光牙",
+  "icons": [
+    "entity/m8s1-gleaming-fang.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m8s1/entity_icons/gleaming_fang.webp"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "key": "m6s-gimme-cat",
+  "name": "猫",
+  "icons": [
+    "entity/m6s-gimme-cat.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/gimme_cat.webp"
+  }
+}

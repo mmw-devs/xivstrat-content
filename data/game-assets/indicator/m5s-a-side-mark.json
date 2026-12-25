@@ -1,0 +1,13 @@
+{
+  "key": "m5s-a-side-mark",
+  "name": "M5S A面头标",
+  "icons": [
+    "indicator/m5s-a-side-mark.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m5s/A-side_mark.webp"
+  }
+}
