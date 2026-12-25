@@ -22,7 +22,8 @@ test('旧项目覆盖核对：当前目录覆盖旧项目出现的全部标识',
   assert.equal(expected.job.length, 27)
   assert.equal(expected.buff.length, 52)
   assert.equal(expected.action.length, 1)
-  assert.equal(expected.entity.length, 2)
+  assert.equal(expected.entity.length, 17)
+  assert.equal(expected.indicator.length, 21)
 
   const actual = Object.fromEntries(
     ASSET_KINDS.map((kind) => [kind, rawRecordsByKind[kind].map((record) => record.key)]),

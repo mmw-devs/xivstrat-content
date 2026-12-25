@@ -1,0 +1,13 @@
+{
+  "key": "m6s-paint-mark-morbol",
+  "name": "M6S 绘画标记 · 魔界花",
+  "icons": [
+    "indicator/m6s-paint-mark-morbol.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/morbol@3x.webp"
+  }
+}

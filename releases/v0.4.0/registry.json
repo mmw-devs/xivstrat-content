@@ -1,0 +1,2219 @@
+{
+  "formatVersion": 1,
+  "package": "@mmw-devs/xivstrat-reference",
+  "version": "0.4.0",
+  "assets": [
+    {
+      "key": "all",
+      "name": "全员",
+      "icons": [
+        "pixi/role/all.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/all.png"
+    },
+    {
+      "key": "any",
+      "name": "任一角色",
+      "icons": [
+        "pixi/role/any.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/any.png"
+    },
+    {
+      "key": "boss",
+      "name": "",
+      "icons": [
+        "pixi/enemy/061712.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/enemy/061712.png"
+    },
+    {
+      "key": "dps",
+      "name": "D",
+      "icons": [
+        "pixi/role/dps.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/dps.png"
+    },
+    {
+      "key": "dps-healer",
+      "name": "D/H",
+      "icons": [
+        "pixi/role/dps.png",
+        "pixi/role/healer.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/dps.png"
+    },
+    {
+      "key": "dps-tank",
+      "name": "D/T",
+      "icons": [
+        "pixi/role/dps.png",
+        "pixi/role/tank.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/dps.png"
+    },
+    {
+      "key": "enemy-level1",
+      "name": "",
+      "icons": [
+        "pixi/enemy/061707.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/enemy/061707.png"
+    },
+    {
+      "key": "healer",
+      "name": "H",
+      "icons": [
+        "pixi/role/healer.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/healer.png"
+    },
+    {
+      "key": "healer-dps",
+      "name": "H/D",
+      "icons": [
+        "pixi/role/healer.png",
+        "pixi/role/dps.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/healer.png"
+    },
+    {
+      "key": "healer-tank",
+      "name": "H/T",
+      "icons": [
+        "pixi/role/healer.png",
+        "pixi/role/tank.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/healer.png"
+    },
+    {
+      "key": "magic",
+      "name": "法系",
+      "icons": [
+        "pixi/role/magic.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/magic.png"
+    },
+    {
+      "key": "melee",
+      "name": "近战",
+      "icons": [
+        "pixi/role/melee.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/melee.png"
+    },
+    {
+      "key": "ranged",
+      "name": "远敏",
+      "icons": [
+        "pixi/role/ranged.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/ranged.png"
+    },
+    {
+      "key": "ranged-magic",
+      "name": "远程",
+      "icons": [
+        "pixi/role/ranged_magic.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/ranged_magic.png"
+    },
+    {
+      "key": "tank",
+      "name": "T",
+      "icons": [
+        "pixi/role/tank.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/tank.png"
+    },
+    {
+      "key": "tank-dps",
+      "name": "T/D",
+      "icons": [
+        "pixi/role/tank.png",
+        "pixi/role/dps.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/tank.png"
+    },
+    {
+      "key": "tank-healer",
+      "name": "T/H",
+      "icons": [
+        "pixi/role/tank.png",
+        "pixi/role/healer.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 与 src/pixi/role.ts"
+      },
+      "kind": "role",
+      "icon": "pixi/role/tank.png"
+    },
+    {
+      "key": "ast",
+      "gameId": "AST",
+      "name": "占星",
+      "icons": [
+        "pixi/job/AST.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/AST.png"
+    },
+    {
+      "key": "blm",
+      "gameId": "BLM",
+      "name": "黑魔",
+      "icons": [
+        "pixi/job/BLM.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/BLM.png"
+    },
+    {
+      "key": "brd",
+      "gameId": "BRD",
+      "name": "诗人",
+      "icons": [
+        "pixi/job/BRD.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/BRD.png"
+    },
+    {
+      "key": "dnc",
+      "gameId": "DNC",
+      "name": "舞者",
+      "icons": [
+        "pixi/job/DNC.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/DNC.png"
+    },
+    {
+      "key": "dps",
+      "name": "D",
+      "icons": [
+        "pixi/job/DPS.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/DPS.png"
+    },
+    {
+      "key": "drg",
+      "gameId": "DRG",
+      "name": "龙骑",
+      "icons": [
+        "pixi/job/DRG.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/DRG.png"
+    },
+    {
+      "key": "drk",
+      "gameId": "DRK",
+      "name": "暗骑",
+      "icons": [
+        "pixi/job/DRK.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/DRK.png"
+    },
+    {
+      "key": "gnb",
+      "gameId": "GNB",
+      "name": "绝枪",
+      "icons": [
+        "pixi/job/GNB.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/GNB.png"
+    },
+    {
+      "key": "healer",
+      "name": "H",
+      "icons": [
+        "pixi/job/HEALER.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/HEALER.png"
+    },
+    {
+      "key": "magic",
+      "name": "法系",
+      "icons": [
+        "pixi/job/MAGIC.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/MAGIC.png"
+    },
+    {
+      "key": "mch",
+      "gameId": "MCH",
+      "name": "机工",
+      "icons": [
+        "pixi/job/MCH.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/MCH.png"
+    },
+    {
+      "key": "melee",
+      "name": "近战",
+      "icons": [
+        "pixi/job/MELEE.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/MELEE.png"
+    },
+    {
+      "key": "mnk",
+      "gameId": "MNK",
+      "name": "武僧",
+      "icons": [
+        "pixi/job/MNK.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/MNK.png"
+    },
+    {
+      "key": "nin",
+      "gameId": "NIN",
+      "name": "忍者",
+      "icons": [
+        "pixi/job/NIN.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/NIN.png"
+    },
+    {
+      "key": "pct",
+      "gameId": "PCT",
+      "name": "画家",
+      "icons": [
+        "pixi/job/PCT.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/PCT.png"
+    },
+    {
+      "key": "pld",
+      "gameId": "PLD",
+      "name": "骑士",
+      "icons": [
+        "pixi/job/PLD.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/PLD.png"
+    },
+    {
+      "key": "ranged",
+      "name": "远敏",
+      "icons": [
+        "pixi/job/RANGED.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/RANGED.png"
+    },
+    {
+      "key": "rdm",
+      "gameId": "RDM",
+      "name": "赤魔",
+      "icons": [
+        "pixi/job/RDM.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/RDM.png"
+    },
+    {
+      "key": "rpr",
+      "gameId": "RPR",
+      "name": "钐镰",
+      "icons": [
+        "pixi/job/RPR.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/RPR.png"
+    },
+    {
+      "key": "sam",
+      "gameId": "SAM",
+      "name": "武士",
+      "icons": [
+        "pixi/job/SAM.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/SAM.png"
+    },
+    {
+      "key": "sch",
+      "gameId": "SCH",
+      "name": "学者",
+      "icons": [
+        "pixi/job/SCH.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/SCH.png"
+    },
+    {
+      "key": "sge",
+      "gameId": "SGE",
+      "name": "贤者",
+      "icons": [
+        "pixi/job/SGE.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/SGE.png"
+    },
+    {
+      "key": "smn",
+      "gameId": "SMN",
+      "name": "召唤",
+      "icons": [
+        "pixi/job/SMN.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/SMN.png"
+    },
+    {
+      "key": "tank",
+      "name": "T",
+      "icons": [
+        "pixi/job/TANK.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/TANK.png"
+    },
+    {
+      "key": "vpr",
+      "gameId": "VPR",
+      "name": "蝰蛇",
+      "icons": [
+        "pixi/job/VPR.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/VPR.png"
+    },
+    {
+      "key": "war",
+      "gameId": "WAR",
+      "name": "战士",
+      "icons": [
+        "pixi/job/WAR.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/WAR.png"
+    },
+    {
+      "key": "whm",
+      "gameId": "WHM",
+      "name": "白魔",
+      "icons": [
+        "pixi/job/WHM.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/JobIcon.astro"
+      },
+      "kind": "job",
+      "icon": "pixi/job/WHM.png"
+    },
+    {
+      "key": "214152",
+      "gameId": "214152",
+      "name": "毒属性耐性降低",
+      "description": "受到毒属性攻击的伤害增加",
+      "icons": [
+        "https://asset.xivstrat.cn/ui/icon/214000/214152_hr1.tex?format=png"
+      ],
+      "nameVariant": "yellow",
+      "notes": "图标待更新，旧项目此处复制的魔法易伤图标",
+      "status": "active",
+      "iconStatus": "placeholder",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "https://asset.xivstrat.cn/ui/icon/214000/214152_hr1.tex?format=png"
+    },
+    {
+      "key": "214224",
+      "gameId": "214224",
+      "name": "免除方向要求",
+      "description": "具有方向要求的技能击中时默认方向正确",
+      "icons": [
+        "buff/214224.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/214224.webp"
+    },
+    {
+      "key": "214260",
+      "gameId": "214260",
+      "name": "荆棘生死战 I",
+      "description": "身体被荆棘连接，体力逐渐流失",
+      "icons": [
+        "buff/07/m7s/214260.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m7s/214260.webp"
+    },
+    {
+      "key": "214261",
+      "gameId": "214261",
+      "name": "荆棘生死战 II",
+      "description": "身体被荆棘连接，体力逐渐流失",
+      "icons": [
+        "buff/07/m7s/214261.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m7s/214261.webp"
+    },
+    {
+      "key": "214262",
+      "gameId": "214262",
+      "name": "荆棘生死战 III",
+      "description": "身体被荆棘连接，体力加剧流失",
+      "icons": [
+        "buff/07/m7s/214262.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m7s/214262.webp"
+    },
+    {
+      "key": "214263",
+      "gameId": "214263",
+      "name": "荆棘生死战 IV",
+      "description": "身体被荆棘连接，体力严重流失",
+      "icons": [
+        "buff/07/m7s/214263.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m7s/214263.webp"
+    },
+    {
+      "key": "214264",
+      "gameId": "214264",
+      "name": "风之戒律",
+      "description": "身体被风属性以太缠绕，无法对同属性的狼首造成伤害",
+      "icons": [
+        "buff/07/m8s1/214264.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s1/214264.webp"
+    },
+    {
+      "key": "214265",
+      "gameId": "214265",
+      "name": "土之戒律",
+      "description": "身体被土属性以太缠绕，无法对同属性的狼首造成伤害",
+      "icons": [
+        "buff/07/m8s1/214265.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s1/214265.webp"
+    },
+    {
+      "key": "214266",
+      "gameId": "214266",
+      "name": "土之咒痕",
+      "description": "受到了土属性的诅咒，效果时间结束时陷入无法战斗状态。该状态在接触土以太块时解除",
+      "icons": [
+        "buff/07/m8s1/214266.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s1/214266.webp"
+    },
+    {
+      "key": "214267",
+      "gameId": "214267",
+      "name": "风之咒痕",
+      "description": "受到了风属性的诅咒，效果时间结束时陷入无法战斗状态。该状态在接触风以太块时解除",
+      "icons": [
+        "buff/07/m8s1/214267.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s1/214267.webp"
+    },
+    {
+      "key": "214268",
+      "gameId": "214268",
+      "name": "大地的束缚",
+      "description": "身体被魔咒束缚在地面上，无法跳跃",
+      "icons": [
+        "buff/07/m8s2/214268.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s2/214268.webp"
+    },
+    {
+      "key": "214269",
+      "gameId": "214269",
+      "name": "风之残响",
+      "description": "体内残留着风属性的魔力。效果时间结束时对周围发动魔法",
+      "icons": [
+        "buff/07/m8s2/214269.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s2/214269.webp"
+    },
+    {
+      "key": "214270",
+      "gameId": "214270",
+      "name": "土之残响",
+      "description": "体内残留着土属性的魔力。效果时间结束时对周围发动魔法",
+      "icons": [
+        "buff/07/m8s2/214270.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s2/214270.webp"
+    },
+    {
+      "key": "214271",
+      "gameId": "214271",
+      "name": "孤狼的近咒",
+      "description": "与受到同种诅咒的人距离过远时会引发大爆炸",
+      "icons": [
+        "buff/07/m8s2/214271.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s2/214271.webp"
+    },
+    {
+      "key": "214272",
+      "gameId": "214272",
+      "name": "孤狼的远咒",
+      "description": "与受到同种诅咒的人距离过近时会引发大爆炸",
+      "icons": [
+        "buff/07/m8s2/214272.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s2/214272.webp"
+    },
+    {
+      "key": "214273",
+      "gameId": "214273",
+      "name": "中暑",
+      "description": "身处酷暑环境，体力逐渐流失",
+      "icons": [
+        "buff/07/m6s/214273.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m6s/214273.webp"
+    },
+    {
+      "key": "214274",
+      "gameId": "214274",
+      "name": "翅膀标记",
+      "description": "身体被画上了翅膀。效果时间结束时向正前方移动",
+      "icons": [
+        "buff/07/m6s/214274.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m6s/214274.webp"
+    },
+    {
+      "key": "214275",
+      "gameId": "214275",
+      "name": "暖色调",
+      "description": "受到暖色爆弹怪的影响，体内的属性以太发生了偏移。再次受到同种攻击时伤害大幅提高",
+      "icons": [
+        "buff/07/m6s/214275.webp"
+      ],
+      "nameVariant": "orange",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m6s/214275.webp"
+    },
+    {
+      "key": "214276",
+      "gameId": "214276",
+      "name": "冷色调",
+      "description": "受到冷色爆弹怪的影响，体内的属性以太发生了偏移。再次受到同种攻击时伤害大幅提高",
+      "icons": [
+        "buff/07/m6s/214276.webp"
+      ],
+      "nameVariant": "blue",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m6s/214276.webp"
+    },
+    {
+      "key": "214277",
+      "gameId": "214277",
+      "name": "黏黏慕斯怪",
+      "description": "身体被粘性物质包裹，无法移动。效果时间结束时发生爆炸",
+      "icons": [
+        "buff/07/m6s/214277.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m6s/214277.webp"
+    },
+    {
+      "key": "214278",
+      "gameId": "214278",
+      "name": "热积蓄",
+      "description": "体内积蓄着热量。效果时间结束时，以自身为中心发动范围攻击",
+      "icons": [
+        "buff/07/m6s/214278.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m6s/214278.webp"
+    },
+    {
+      "key": "214280",
+      "gameId": "214280",
+      "name": "蹦迪",
+      "description": "收到了邀请，不跳舞就浑身难受，效果时间结束时身体会擅自摆起舞姿，此时未在聚光灯下则会发生事故",
+      "icons": [
+        "buff/07/m5s/214280.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m5s/214280.webp"
+    },
+    {
+      "key": "214281",
+      "gameId": "214281",
+      "name": "音频炸弹 α",
+      "description": "被设置了音频炸弹，效果时间结束时会发生爆炸。爆炸时与另一种音频炸弹相撞可以降低爆炸威力，相同或3个以上的音频炸弹接触时会引发大爆炸",
+      "icons": [
+        "buff/07/m5s/214281.webp"
+      ],
+      "nameVariant": "amber",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m5s/214281.webp"
+    },
+    {
+      "key": "214282",
+      "gameId": "214282",
+      "name": "音频炸弹 β",
+      "description": "被设置了音频炸弹，效果时间结束时会发生爆炸。爆炸时与另一种音频炸弹相撞可以降低爆炸威力，相同或3个以上的音频炸弹接触时会引发大爆炸",
+      "icons": [
+        "buff/07/m5s/214282.webp"
+      ],
+      "nameVariant": "indigo",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m5s/214282.webp"
+    },
+    {
+      "key": "214283",
+      "gameId": "214283",
+      "name": "完美节奏",
+      "description": "完美跳完了整场登天夜狂热，情绪高亢。攻击所造成的伤害提高",
+      "icons": [
+        "buff/07/m5s/214283.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m5s/214283.webp"
+    },
+    {
+      "key": "214284",
+      "gameId": "214284",
+      "name": "高光时刻",
+      "description": "完成了舞步的收尾姿势，注意力过于集中在摆姿势，自身所受魔法伤害提高",
+      "icons": [
+        "buff/07/m5s/214284.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m5s/214284.webp"
+    },
+    {
+      "key": "214285",
+      "gameId": "214285",
+      "name": "至暗时刻",
+      "description": "没能完成舞步的收尾姿势，狠狠摔了一跤，自身所受魔法伤害大幅提高",
+      "icons": [
+        "buff/07/m5s/214285.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m5s/214285.webp"
+    },
+    {
+      "key": "214286",
+      "gameId": "214286",
+      "name": "伴舞波动耐性降低",
+      "description": "对抗伴舞波动的耐性有显著降低",
+      "icons": [
+        "buff/07/m5s/214286.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m5s/214286.webp"
+    },
+    {
+      "key": "214288",
+      "gameId": "214288",
+      "name": "重热积蓄",
+      "description": "体内积蓄着热量。效果时间结束时，以自身为中心发动范围攻击",
+      "icons": [
+        "buff/07/m6s/214288.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m6s/214288.webp"
+    },
+    {
+      "key": "215003",
+      "gameId": "215003",
+      "name": "止步",
+      "description": "无法自由移动",
+      "icons": [
+        "buff/215003.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215003.webp"
+    },
+    {
+      "key": "215004",
+      "gameId": "215004",
+      "name": "眩晕",
+      "description": "无法做出任何行动",
+      "icons": [
+        "buff/215004.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215004.webp"
+    },
+    {
+      "key": "215020",
+      "gameId": "215020",
+      "name": "受伤加重",
+      "description": "受到攻击的伤害增加",
+      "icons": [
+        "buff/215020.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215020.webp"
+    },
+    {
+      "key": "215028",
+      "gameId": "215028",
+      "name": "火属性耐性提升",
+      "description": "对火属性的耐性有所提高",
+      "icons": [
+        "buff/215028.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215028.webp"
+    },
+    {
+      "key": "215044",
+      "gameId": "215044",
+      "name": "击倒",
+      "description": "被击倒在地，无法移动或发动技能",
+      "icons": [
+        "buff/215044.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215044.webp"
+    },
+    {
+      "key": "215053",
+      "gameId": "215053",
+      "name": "物理受伤加重",
+      "description": "受到物理攻击的伤害增加",
+      "icons": [
+        "buff/215053.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215053.webp"
+    },
+    {
+      "key": "215057",
+      "gameId": "215057",
+      "name": "魔法受伤加重",
+      "description": "受到魔法攻击的伤害增加",
+      "icons": [
+        "buff/215057.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215057.webp"
+    },
+    {
+      "key": "215067",
+      "gameId": "215067",
+      "name": "持续伤害",
+      "description": "无属性持续伤害，体力逐渐流失",
+      "icons": [
+        "buff/215067.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215067.webp"
+    },
+    {
+      "key": "215076",
+      "gameId": "215076",
+      "name": "体力衰减",
+      "description": "体力最大值降低",
+      "icons": [
+        "buff/215076.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215076.webp"
+    },
+    {
+      "key": "215078",
+      "gameId": "215078",
+      "name": "魔力衰减",
+      "description": "魔力最大值降低",
+      "icons": [
+        "buff/215078.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215078.webp"
+    },
+    {
+      "key": "215370",
+      "gameId": "215370",
+      "name": "无法使用传送装置",
+      "description": "传送对身体造成了负担，暂时无法使用传送装置",
+      "icons": [
+        "buff/07/m8s2/215370.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m8s2/215370.webp"
+    },
+    {
+      "key": "215503",
+      "gameId": "215503",
+      "name": "死亡宣告",
+      "description": "倒计时为0时会陷入无法战斗状态",
+      "icons": [
+        "buff/215503.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215503.webp"
+    },
+    {
+      "key": "215519",
+      "gameId": "215519",
+      "name": "伤害提高",
+      "description": "攻击所造成的伤害提高",
+      "icons": [
+        "buff/215519.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215519.webp"
+    },
+    {
+      "key": "215520",
+      "gameId": "215520",
+      "name": "伤害降低",
+      "description": "攻击所造成的伤害降低",
+      "icons": [
+        "buff/215520.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215520.webp"
+    },
+    {
+      "key": "215529",
+      "gameId": "215529",
+      "name": "水毒",
+      "description": "水属性持续伤害，体力逐渐流失",
+      "icons": [
+        "buff/215529.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215529.webp"
+    },
+    {
+      "key": "215530",
+      "gameId": "215530",
+      "name": "出血",
+      "description": "无属性持续伤害，体力逐渐流失",
+      "icons": [
+        "buff/215530.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215530.webp"
+    },
+    {
+      "key": "215595",
+      "gameId": "215595",
+      "name": "火属性耐性大幅降低",
+      "description": "对抗火属性的耐性有显著降低",
+      "icons": [
+        "buff/215595.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215595.webp"
+    },
+    {
+      "key": "215597",
+      "gameId": "215597",
+      "name": "雷属性耐性大幅降低",
+      "description": "对抗雷属性的耐性有显著降低",
+      "icons": [
+        "buff/215597.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215597.webp"
+    },
+    {
+      "key": "215769",
+      "gameId": "215769",
+      "name": "下陷",
+      "description": "身体逐渐下沉，移动速度逐渐降低，身体完全沉下去会陷入无法战斗状态",
+      "icons": [
+        "buff/215769.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215769.webp"
+    },
+    {
+      "key": "215786",
+      "gameId": "215786",
+      "name": "斩击耐性降低",
+      "description": "对抗斩击攻击的耐性有所降低",
+      "icons": [
+        "buff/215786.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/215786.webp"
+    },
+    {
+      "key": "217061",
+      "gameId": "217061",
+      "name": "伤害提高",
+      "description": "攻击所造成的伤害提高",
+      "icons": [
+        "buff/217061.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/217061.webp"
+    },
+    {
+      "key": "219486",
+      "gameId": "219486",
+      "name": "生气猫",
+      "description": "没能抢到以太，气急败坏中",
+      "icons": [
+        "buff/07/m6s/219486.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/07/m6s/219486.webp"
+    },
+    {
+      "key": "219941",
+      "gameId": "219941",
+      "name": "持续伤害",
+      "description": "无属性持续伤害，体力逐渐流失",
+      "icons": [
+        "buff/219941.webp"
+      ],
+      "nameVariant": "yellow",
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/buff 与副本 _components 目录"
+      },
+      "kind": "buff",
+      "icon": "buff/219941.webp"
+    },
+    {
+      "key": "31399",
+      "gameId": "31399",
+      "name": "极限技",
+      "icons": [
+        "action/31399.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/action/LimitBreak.astro"
+      },
+      "kind": "action",
+      "icon": "action/31399.webp"
+    },
+    {
+      "key": "061707",
+      "gameId": "061707",
+      "name": "",
+      "icons": [
+        "pixi/enemy/061707.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 的敌人图标映射"
+      },
+      "kind": "entity",
+      "icon": "pixi/enemy/061707.png"
+    },
+    {
+      "key": "061712",
+      "gameId": "061712",
+      "name": "",
+      "icons": [
+        "pixi/enemy/061712.png"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "旧项目 src/components/RoleIcon.astro 的敌人图标映射"
+      },
+      "kind": "entity",
+      "icon": "pixi/enemy/061712.png"
+    },
+    {
+      "key": "m6s-boss",
+      "name": "M6S首领",
+      "icons": [
+        "entity/m6s-boss.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/boss.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m6s-boss.webp"
+    },
+    {
+      "key": "m6s-cactus",
+      "name": "仙人掌",
+      "icons": [
+        "entity/m6s-cactus.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/cactus.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m6s-cactus.webp"
+    },
+    {
+      "key": "m6s-feather-ray",
+      "name": "鱼",
+      "icons": [
+        "entity/m6s-feather-ray.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/feather_ray.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m6s-feather-ray.webp"
+    },
+    {
+      "key": "m6s-gimme-cat",
+      "name": "猫",
+      "icons": [
+        "entity/m6s-gimme-cat.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/gimme_cat.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m6s-gimme-cat.webp"
+    },
+    {
+      "key": "m6s-jabberwock",
+      "name": "马",
+      "icons": [
+        "entity/m6s-jabberwock.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/jabberwock.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m6s-jabberwock.webp"
+    },
+    {
+      "key": "m6s-mu",
+      "name": "松鼠",
+      "icons": [
+        "entity/m6s-mu.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/mu.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m6s-mu.webp"
+    },
+    {
+      "key": "m6s-yan",
+      "name": "羊",
+      "icons": [
+        "entity/m6s-yan.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/yan.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m6s-yan.webp"
+    },
+    {
+      "key": "m7s-blooming-abomination",
+      "name": "恨心花芽",
+      "icons": [
+        "entity/m7s-blooming-abomination.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m7s/entity_icons/blooming_abomination.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m7s-blooming-abomination.webp"
+    },
+    {
+      "key": "m7s-boss",
+      "name": "野蛮恨心",
+      "icons": [
+        "entity/m7s-boss.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m7s/entity_icons/boss.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m7s-boss.webp"
+    },
+    {
+      "key": "m8s1-boss",
+      "name": "剑嚎",
+      "icons": [
+        "entity/m8s1-boss.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m8s1/entity_icons/boss.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m8s1-boss.webp"
+    },
+    {
+      "key": "m8s1-font-of-earth-aether",
+      "name": "土以太",
+      "icons": [
+        "entity/m8s1-font-of-earth-aether.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m8s1/entity_icons/font_of_earth_aether.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m8s1-font-of-earth-aether.webp"
+    },
+    {
+      "key": "m8s1-font-of-wind-aether",
+      "name": "风以太",
+      "icons": [
+        "entity/m8s1-font-of-wind-aether.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m8s1/entity_icons/font_of_wind_aether.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m8s1-font-of-wind-aether.webp"
+    },
+    {
+      "key": "m8s1-gleaming-fang",
+      "name": "光牙",
+      "icons": [
+        "entity/m8s1-gleaming-fang.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m8s1/entity_icons/gleaming_fang.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m8s1-gleaming-fang.webp"
+    },
+    {
+      "key": "m8s1-wolf-of-stone-1",
+      "name": "土狼首",
+      "icons": [
+        "entity/m8s1-wolf-of-stone-1.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m8s1/entity_icons/wolf_of_stone_1.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m8s1-wolf-of-stone-1.webp"
+    },
+    {
+      "key": "m8s1-wolf-of-wind-1",
+      "name": "风狼首",
+      "icons": [
+        "entity/m8s1-wolf-of-wind-1.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m8s1/entity_icons/wolf_of_wind_1.webp"
+      },
+      "kind": "entity",
+      "icon": "entity/m8s1-wolf-of-wind-1.webp"
+    },
+    {
+      "key": "damage-type-magical",
+      "name": "魔法伤害",
+      "icons": [
+        "indicator/damage-type-magical.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · damage_type/magical.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/damage-type-magical.webp"
+    },
+    {
+      "key": "damage-type-physical",
+      "name": "物理伤害",
+      "icons": [
+        "indicator/damage-type-physical.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · damage_type/physical.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/damage-type-physical.webp"
+    },
+    {
+      "key": "damage-type-special",
+      "name": "特殊伤害",
+      "icons": [
+        "indicator/damage-type-special.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · damage_type/special.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/damage-type-special.webp"
+    },
+    {
+      "key": "damage-variant-skyward-leap",
+      "name": "分散标记（Skyward Leap）",
+      "icons": [
+        "indicator/damage-variant-skyward-leap.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · damage_variant/skyward_leap.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/damage-variant-skyward-leap.webp"
+    },
+    {
+      "key": "damage-variant-stack",
+      "name": "分摊",
+      "icons": [
+        "indicator/damage-variant-stack.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · damage_variant/stack.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/damage-variant-stack.webp"
+    },
+    {
+      "key": "m5s-a-side-mark",
+      "name": "M5S A面头标",
+      "icons": [
+        "indicator/m5s-a-side-mark.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m5s/A-side_mark.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m5s-a-side-mark.webp"
+    },
+    {
+      "key": "m5s-b-side-mark",
+      "name": "M5S B面头标",
+      "icons": [
+        "indicator/m5s-b-side-mark.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m5s/B-side_mark.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m5s-b-side-mark.webp"
+    },
+    {
+      "key": "m6s-paint-mark-arrow",
+      "name": "M6S 绘画标记 · 箭头",
+      "icons": [
+        "indicator/m6s-paint-mark-arrow.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/arrow@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-arrow.webp"
+    },
+    {
+      "key": "m6s-paint-mark-bomb",
+      "name": "M6S 绘画标记 · 爆弹",
+      "icons": [
+        "indicator/m6s-paint-mark-bomb.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/bomb@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-bomb.webp"
+    },
+    {
+      "key": "m6s-paint-mark-final",
+      "name": "M6S 绘画标记 · 最终",
+      "icons": [
+        "indicator/m6s-paint-mark-final.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/final@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-final.webp"
+    },
+    {
+      "key": "m6s-paint-mark-fire",
+      "name": "M6S 绘画标记 · 火",
+      "icons": [
+        "indicator/m6s-paint-mark-fire.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/fire@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-fire.webp"
+    },
+    {
+      "key": "m6s-paint-mark-genseki",
+      "name": "M6S 绘画标记 · 原石",
+      "icons": [
+        "indicator/m6s-paint-mark-genseki.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/genseki@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-genseki.webp"
+    },
+    {
+      "key": "m6s-paint-mark-hane",
+      "name": "M6S 绘画标记 · 翅膀",
+      "icons": [
+        "indicator/m6s-paint-mark-hane.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/hane@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-hane.webp"
+    },
+    {
+      "key": "m6s-paint-mark-hanebomb",
+      "name": "M6S 绘画标记 · 带翼爆弹",
+      "icons": [
+        "indicator/m6s-paint-mark-hanebomb.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/hanebomb@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-hanebomb.webp"
+    },
+    {
+      "key": "m6s-paint-mark-morbol",
+      "name": "M6S 绘画标记 · 魔界花",
+      "icons": [
+        "indicator/m6s-paint-mark-morbol.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/morbol@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-morbol.webp"
+    },
+    {
+      "key": "m6s-paint-mark-succubus",
+      "name": "M6S 绘画标记 · 梦魔",
+      "icons": [
+        "indicator/m6s-paint-mark-succubus.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/succubus@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-succubus.webp"
+    },
+    {
+      "key": "m6s-paint-mark-thunder",
+      "name": "M6S 绘画标记 · 雷",
+      "icons": [
+        "indicator/m6s-paint-mark-thunder.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/thunder@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-thunder.webp"
+    },
+    {
+      "key": "m6s-paint-mark-wave1",
+      "name": "M6S 绘画标记 · 第1波",
+      "icons": [
+        "indicator/m6s-paint-mark-wave1.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/wave1@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-wave1.webp"
+    },
+    {
+      "key": "m6s-paint-mark-wave2",
+      "name": "M6S 绘画标记 · 第2波",
+      "icons": [
+        "indicator/m6s-paint-mark-wave2.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/wave2@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-wave2.webp"
+    },
+    {
+      "key": "m6s-paint-mark-wave3",
+      "name": "M6S 绘画标记 · 第3波",
+      "icons": [
+        "indicator/m6s-paint-mark-wave3.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/wave3@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-wave3.webp"
+    },
+    {
+      "key": "m6s-paint-mark-wave4",
+      "name": "M6S 绘画标记 · 第4波",
+      "icons": [
+        "indicator/m6s-paint-mark-wave4.webp"
+      ],
+      "status": "active",
+      "iconStatus": "ok",
+      "source": {
+        "type": "legacy",
+        "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/wave4@3x.webp"
+      },
+      "kind": "indicator",
+      "icon": "indicator/m6s-paint-mark-wave4.webp"
+    }
+  ]
+}

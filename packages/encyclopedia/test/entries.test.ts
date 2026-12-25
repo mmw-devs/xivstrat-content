@@ -21,9 +21,9 @@ test('M11S 相关真实词条已加入百科并全部可解析', () => {
     compiled.issues.filter((issue) => issue.severity === 'error'),
     [],
   )
-  assert.equal(compiled.entries.length, 114)
+  assert.equal(compiled.entries.length, 150)
   assert.equal(compiled.entries.filter((entry) => entry.origin === 'authored').length, 22)
-  assert.equal(compiled.entries.filter((entry) => entry.origin === 'catalog').length, 92)
+  assert.equal(compiled.entries.filter((entry) => entry.origin === 'catalog').length, 128)
 
   const requiredIds = [
     'buff:215020',
@@ -97,9 +97,9 @@ test('编译后的数据形态可直接序列化给渲染器消费', () => {
   assert.deepEqual(errors, [])
   assert.equal(data.formatVersion, 1)
   assert.equal(data.generator, 'packages/encyclopedia/scripts/build-data.ts')
-  assert.equal(data.entries.length, 114)
+  assert.equal(data.entries.length, 150)
   const roundTrip = JSON.parse(JSON.stringify(data))
-  assert.equal(roundTrip.entries.length, 114)
+  assert.equal(roundTrip.entries.length, 150)
   const shared = roundTrip.entries.find((entry: { id: string }) => entry.id === 'concept:shared-damage')
   assert.equal(shared?.body[0][0].type, 'text')
   assert.ok(

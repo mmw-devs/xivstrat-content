@@ -1,0 +1,13 @@
+{
+  "key": "m6s-paint-mark-arrow",
+  "name": "M6S 绘画标记 · 箭头",
+  "icons": [
+    "indicator/m6s-paint-mark-arrow.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/arrow@3x.webp"
+  }
+}

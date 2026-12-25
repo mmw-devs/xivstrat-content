@@ -89,12 +89,19 @@ export function scanLegacy(root: string): LegacyExpected | null {
     }
   }
 
+  const indicator = new Set<string>()
   const action = new Set<string>()
   for (const file of walkFiles(srcDir, (candidate) => {
     const ext = path.extname(candidate)
     return TEXT_EXTENSIONS.has(ext)
   })) {
     const text = fs.readFileSync(file, 'utf8')
+    for (const [, duty, name] of text.matchAll(/07\/(\w+)\/entity_icons\/(\w+)\.webp/g)) {
+      entity.add([duty, name].join('-').replaceAll('_', '-'))
+    }
+    for (const [, name] of text.matchAll(/(damage_(?:type|variant)\/\w+|07\/m5s\/[AB]-side_mark|07\/m6s\/paint_mark\/\w+)(?:@3x)?\.webp/g)) {
+      if (name) indicator.add(name.replace(/^07\//, '').replace(/[/_]/g, '-').toLowerCase())
+    }
     for (const match of text.matchAll(/action\/(\d+)\.(?:webp|png)/g)) {
       const id = match[1]
       if (id) action.add(id)
@@ -107,6 +114,7 @@ export function scanLegacy(root: string): LegacyExpected | null {
     buff: [...buff].sort(),
     action: [...action].sort(),
     entity: [...entity].sort(),
+    indicator: [...indicator].sort(),
   }
 }
 

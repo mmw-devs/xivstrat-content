@@ -68,7 +68,7 @@ function checkRegistryShape(registry: RegistryFile, version: string, errors: str
       errors.push(`${version}: registry.assets 含非法条目`)
       continue
     }
-    if (asset.kind !== 'role' && asset.kind !== 'job' && asset.kind !== 'buff' && asset.kind !== 'action' && asset.kind !== 'entity') {
+    if (asset.kind !== 'role' && asset.kind !== 'job' && asset.kind !== 'buff' && asset.kind !== 'action' && asset.kind !== 'entity' && asset.kind !== 'indicator') {
       errors.push(`${version}: 未知类别：${String(asset.kind)}（${String(asset.key)}）`)
       continue
     }

@@ -31,7 +31,7 @@ const { values } = parseArgs({
 })
 
 if (values.help) {
-  console.log('用法：npm run assets:new -- --kind=<role|job|buff|action|entity> --key=<内容键> [--game-id=<游戏标识>] [--name=<名称>] [--icon=<路径>] [--description=<说明>] [--notes=<备注>] [--source-type=<game-data|patch-note|manual|legacy>] --source-ref=<可复核位置> [--patch=<版本>]')
+  console.log('用法：npm run assets:new -- --kind=<role|job|buff|action|entity|indicator> --key=<内容键> [--game-id=<游戏标识>] [--name=<名称>] [--icon=<路径>] [--description=<说明>] [--notes=<备注>] [--source-type=<game-data|patch-note|manual|legacy>] --source-ref=<可复核位置> [--patch=<版本>]')
   process.exit(0)
 }
 

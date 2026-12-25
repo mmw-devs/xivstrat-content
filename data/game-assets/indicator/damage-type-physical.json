@@ -1,0 +1,13 @@
+{
+  "key": "damage-type-physical",
+  "name": "物理伤害",
+  "icons": [
+    "indicator/damage-type-physical.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · damage_type/physical.webp"
+  }
+}

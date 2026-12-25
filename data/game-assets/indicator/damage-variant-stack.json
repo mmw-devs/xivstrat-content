@@ -1,0 +1,13 @@
+{
+  "key": "damage-variant-stack",
+  "name": "分摊",
+  "icons": [
+    "indicator/damage-variant-stack.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · damage_variant/stack.webp"
+  }
+}

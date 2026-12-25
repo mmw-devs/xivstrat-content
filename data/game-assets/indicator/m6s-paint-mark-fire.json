@@ -1,0 +1,13 @@
+{
+  "key": "m6s-paint-mark-fire",
+  "name": "M6S 绘画标记 · 火",
+  "icons": [
+    "indicator/m6s-paint-mark-fire.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/fire@3x.webp"
+  }
+}

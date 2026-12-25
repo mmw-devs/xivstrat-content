@@ -1,0 +1,13 @@
+{
+  "key": "damage-type-special",
+  "name": "特殊伤害",
+  "icons": [
+    "indicator/damage-type-special.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · damage_type/special.webp"
+  }
+}

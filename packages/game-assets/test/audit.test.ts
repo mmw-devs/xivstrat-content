@@ -39,6 +39,7 @@ test('目录自检能发现重复键和空字段', () => {
     buff: [],
     action: [],
     entity: [],
+    indicator: [],
   }
 
   const issues = auditCatalog(records)
@@ -63,6 +64,7 @@ test('目录自检能发现新模型里的结构问题', () => {
     buff: [],
     action: [],
     entity: [],
+    indicator: [],
   }
 
   const codes = auditCatalog(records).map((issue) => issue.code)
@@ -75,14 +77,14 @@ test('目录自检能发现新模型里的结构问题', () => {
 })
 
 test('各类原始记录都非空，且键在类别内唯一', () => {
-  for (const kind of ['role', 'job', 'buff', 'action', 'entity'] as const) {
+  for (const kind of ['role', 'job', 'buff', 'action', 'entity', 'indicator'] as const) {
     const records = rawRecordsByKind[kind]
     assert.ok(records.length > 0, kind)
     const keys = records.map((item) => item.key)
     assert.equal(new Set(keys).size, keys.length, kind)
   }
   const total = Object.values(rawRecordsByKind).reduce((sum, records) => sum + records.length, 0)
-  assert.equal(total, 99)
+  assert.equal(total, 135)
 })
 
 test('目录自检接受带内容哈希的版本化图标路径，拒绝格式不对的哈希', () => {
@@ -96,6 +98,7 @@ test('目录自检接受带内容哈希的版本化图标路径，拒绝格式�
     buff: [],
     action: [],
     entity: [],
+    indicator: [],
   }
   const issues = auditCatalog(records)
   const nonstandard = issues.filter((issue) => issue.code === 'nonstandard-icon').map((issue) => issue.key)

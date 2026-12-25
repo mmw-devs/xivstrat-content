@@ -15,7 +15,7 @@
       "additionalProperties": false,
       "required": ["kind", "key"],
       "properties": {
-        "kind": { "type": "string", "enum": ["role", "job", "buff", "action", "entity"] },
+        "kind": { "type": "string", "enum": ["role", "job", "buff", "action", "entity", "indicator"] },
         "key": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
       }
     },

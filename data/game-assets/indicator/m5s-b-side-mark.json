@@ -1,0 +1,13 @@
+{
+  "key": "m5s-b-side-mark",
+  "name": "M5S B面头标",
+  "icons": [
+    "indicator/m5s-b-side-mark.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m5s/B-side_mark.webp"
+  }
+}

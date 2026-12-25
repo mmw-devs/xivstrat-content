@@ -17,7 +17,8 @@ const CATEGORY_DESCRIPTIONS: Record<AssetKind, string> = {
   job: '战斗职业与职能分组。',
   buff: '状态（旧项目称 Buff），包含通用状态与副本专属状态，按游戏状态 ID 收录。',
   action: '技能图标；旧项目目前只有极限技提供图标与标识。',
-  entity: '敌人图标；旧项目只把这两个敌人用在了角色选择器里。',
+  entity: '敌人、首领和场上对象。',
+  indicator: '伤害类型、判定图标与副本机制标记。',
 }
 
 const HTML_ESCAPES: Record<string, string> = {

@@ -18,13 +18,13 @@ const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const distRoot = path.join(packageRoot, 'dist')
 
 test('发布入口可直接查询构建期内联的数据，不需要源码读盘', () => {
-  assert.equal(currentVersion, '0.3.0')
-  assert.equal(allAssets.length, 99)
+  assert.equal(currentVersion, '0.4.0')
+  assert.equal(allAssets.length, 135)
   assert.equal(listAllAssets().length, allAssets.filter((asset) => asset.status === 'active').length)
   const role = getAsset('role', 'tank')
   assert.equal(role?.name, 'T')
   assert.equal(getAssetByIdentifier('role:tank')?.key, 'tank')
-  assert.equal(migrationManifests.length, 1)
+  assert.equal(migrationManifests.length, 2)
 })
 
 test('当前版本迁移是幂等的；没有历史路径时返回可读问题', () => {
@@ -72,7 +72,7 @@ test('发布包 registry.json 与迁移清单记录当前版本', () => {
   assert.equal(registry.formatVersion, 1)
   assert.equal(registry.package, '@mmw-devs/xivstrat-reference')
   assert.equal(registry.version, currentVersion)
-  assert.equal(registry.assets.length, 99)
+  assert.equal(registry.assets.length, 135)
   const migrations = JSON.parse(fs.readFileSync(path.join(distRoot, 'migrations.json'), 'utf8')) as {
     currentVersion: string
     manifests: unknown[]

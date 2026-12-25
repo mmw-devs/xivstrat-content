@@ -26,6 +26,6 @@
         "patch": { "type": "string" }
       }
     },
-    "replacedBy": { "type": "string", "pattern": "^(role|job|buff|action|entity):[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    "replacedBy": { "type": "string", "pattern": "^(role|job|buff|action|entity|indicator):[a-z0-9]+(?:-[a-z0-9]+)*$" }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "key": "m8s1-font-of-earth-aether",
+  "name": "土以太",
+  "icons": [
+    "entity/m8s1-font-of-earth-aether.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m8s1/entity_icons/font_of_earth_aether.webp"
+  }
+}

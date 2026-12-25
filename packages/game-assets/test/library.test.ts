@@ -126,7 +126,7 @@ test('图片地址解析', () => {
 })
 
 test('规范引用：kind:key 的生成与解析', () => {
-  assert.deepEqual(ASSET_KINDS, ['role', 'job', 'buff', 'action', 'entity'])
+  assert.deepEqual(ASSET_KINDS, ['role', 'job', 'buff', 'action', 'entity', 'indicator'])
   assert.equal(formatAssetRef('buff', 215520), 'buff:215520')
   assert.equal(formatAssetRef('entity', '061712'), 'entity:061712')
   assert.equal(formatAssetRef('job', 'pld'), 'job:pld')

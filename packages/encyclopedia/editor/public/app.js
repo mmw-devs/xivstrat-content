@@ -6,10 +6,11 @@ const KIND_LABELS = {
   job: '职业与职能',
   buff: '状态',
   action: '技能',
-  entity: '敌人',
+  entity: '战斗实体',
+  indicator: '战斗标记',
 }
 
-const KIND_ORDER = ['concept', 'buff', 'job', 'role', 'action', 'entity']
+const KIND_ORDER = ['concept', 'buff', 'job', 'role', 'action', 'entity', 'indicator']
 
 const state = {
   drafts: [],

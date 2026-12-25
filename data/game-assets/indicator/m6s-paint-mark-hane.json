@@ -1,0 +1,13 @@
+{
+  "key": "m6s-paint-mark-hane",
+  "name": "M6S 绘画标记 · 翅膀",
+  "icons": [
+    "indicator/m6s-paint-mark-hane.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/paint_mark/hane@3x.webp"
+  }
+}

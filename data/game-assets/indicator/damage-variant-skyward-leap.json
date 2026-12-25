@@ -1,0 +1,13 @@
+{
+  "key": "damage-variant-skyward-leap",
+  "name": "分散标记（Skyward Leap）",
+  "icons": [
+    "indicator/damage-variant-skyward-leap.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · damage_variant/skyward_leap.webp"
+  }
+}

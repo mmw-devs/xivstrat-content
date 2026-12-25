@@ -1,0 +1,13 @@
+{
+  "key": "m6s-cactus",
+  "name": "仙人掌",
+  "icons": [
+    "entity/m6s-cactus.webp"
+  ],
+  "status": "active",
+  "iconStatus": "ok",
+  "source": {
+    "type": "legacy",
+    "ref": "mmw-devs/xivstrat@ffeed1e · 07/m6s/entity_icons/cactus.webp"
+  }
+}
